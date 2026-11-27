@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#238fff"/>
+      <stop offset="1" stop-color="#1761e8"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="512" height="512" rx="110"/></clipPath>
+    <pattern id="halftone" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="3.4" fill="#8fd4ff"/>
+    </pattern>
+    <path id="balloon" d="M108 119h297c43 0 74 29 74 71v96c0 42-30 72-74 72H202l-85 68 15-68h-24c-44 0-75-30-75-72v-96c0-42 31-71 75-71z"/>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="url(#blue)"/>
+    <path d="M0 0h325L0 300zm512 288v224H202z" fill="url(#halftone)" opacity=".62"/>
+    <use href="#balloon" transform="translate(0 14)" fill="#0847bb"/>
+    <use href="#balloon" fill="#1260e0" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>
+    <!-- Drawn as paths so the comic lettering renders without a font dependency. -->
+    <g fill="#fff" transform="matrix(1 0 -.13 1 31 0)">
+      <path d="M183 179l-16 32c-10-8-19-12-27-12-17 0-23 13-23 40s6 40 23 40c8 0 17-4 27-12l16 32c-12 12-28 19-47 19-36 0-55-24-55-79s19-79 55-79c19 0 35 7 47 19z"/>
+      <path d="M197 163h36v56h29v-56h36v152h-36v-60h-29v60h-36z"/>
+      <path fill-rule="evenodd" d="M316 163h53c36 0 57 16 57 53 0 36-21 53-57 53h-17v46h-36zm36 34v38h15c14 0 23-5 23-19s-9-19-23-19z"/>
+    </g>
+    <path d="M360 89l9-23m18 29 22-17m8 29 25-2" fill="none" stroke="#d1ecff" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

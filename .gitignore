@@ -1,0 +1,9 @@
+/node_modules/
+/src-tauri/target/
+/src-tauri/gen/
+/dist/
+.env*
+*.local.json
+manga-uploader-*.json
+.DS_Store
+._*

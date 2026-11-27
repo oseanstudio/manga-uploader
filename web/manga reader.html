@@ -1,0 +1,2108 @@
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  Example Manga — MANGA READER                             -->
+<!--  Paste this whole file into a Fourthwall Custom Code    -->
+<!--  section. Only edit the CONFIG block near the bottom.   -->
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<style>
+  .ow-reader {
+    --ow-bg: #101114;
+    --ow-bg-2: #17191d;
+    --ow-line: #2a2d33;
+    --ow-text: #f2f3f5;
+    --ow-dim: #9aa0aa;
+    --ow-accent: #0a84ff;
+
+    /* Width of the rail beside the page on desktop and tablet — the page
+       arrows ride it, and so do the reader's controls. Kept in step with
+       RAIL in the script below. */
+    --ow-rail: 52px;
+
+    /* The page arrows. Inlined so the published reader stays one file. */
+    --ow-arrow-prev: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAABgmlDQ1BzUkdCIElFQzYxOTY2LTIuMQAAKJF1kc8rRFEUxz8G+TUaRVFmMWlYIT9qYqOMhJqkMcqvzcybeTNqfrzee5MmW2WrKLHxa8FfwFZZK0WkZC1LYsP0nDejRjLndu753O+953TvueAIJZWUUdUHqbSpByf8nvmFRU/NC3W00oyb9rBiaKMzMwHK2scdFXa86bFrlT/3rzVEY4YCFbXCI4qmm8KTwoFVU7N5W7hFSYSjwqfC3bpcUPjW1iNFfrY5XuQvm/VQcAwcTcKe+C+O/GIloaeE5eV4U8ms8nMf+yXOWHpuVmKHuBuDIBP48TDFOGP46GdYZh89DNArK8rk9xXyp8lIriKzRg6dFeIkMOkWNSvVYxJV0WMykuTs/v/tq6EODhSrO/1Q/WRZb51QswX5Tcv6PLSs/BFUPsJFupSfOYChd9E3S5p3H1zrcHZZ0iI7cL4BbQ9aWA8XpEpxh6rC6wk0LkDzNdQvFXv2s8/xPYTW5KuuYHcPuuS8a/kbajJn5/fTwfkAAAAJcEhZcwAACxMAAAsTAQCanBgAAB7rSURBVHic7Z15mF1FmfB/1Z0QErIQAmEJDhAi4AVl+0A9IIsbblgsioyoiDDDoqNeZPgUVAiCihk4Mqgw4ycuyK5AIfKBwrAfjEFAwCObQAghBEgCCYQknXTNH2/d9E2nb/e9dercpfv8nidPbt8+9Vb1ve+pU/XWuygKvImsGZ0o3eNe7wDsBKwANgcmAy8CbwJbA08Ai4CNgefd7zcHeoAFwHPAGGBJovSqyJruROk1zf2LOh/V6gF0ApE14xFF3B2YAWzlfrU5sAuwAbClu6bL/c4in28PMNq99xowyb1+A1HgUcAr7ucVwD+AuYjy3+naPJcovTCyZmNguVN4lShtc/mDO5hCoftRmXUja8YC7wE+BRwCbIIoqaVPafOmB1gJvAAsBjZCFP5/gPnAdcCkROlXmzSetmfEK3RkzQbAFGA6cACwP7AfMnu2M8uBZ5Dly2XAC4nSt7V2SK1nRCt0ZM2HgK8gM/FGLR5OFnqBV4FbkRn8CmBBovQrLR1VCxhRCh1Zsz1wILKEiJCN2XDkGWSZ8mPgSeCRROmVrR1Scxj2Ch1Z0w18DPgMosRbDd5iWLEGWALchsziP0OsLc8P1w3lsFVoZ0b7EvBvrR5LG7EQeBn4HnAvMD9RenVrhxSWYafQkTX/BHwVOBIxpRWsz5vAs8A1wH8Aq4bLkmRYKLRbVmjgO0CpxcPpJFYD9wF/BP4TWJYo3dvaIWWjoxU6smY0cBjwDWDXFg+nk+kB/g7MAv6UKP1Ui8fjTccqdGTNFOBHwBE076BjuPMKcgT/TeBmgE7bPHakIkTW/BD58I+kQ/+GNmVTYA/gd8D5yEFTR9FRM3RkzcnAea0exwhhJeJTcinwXaCrEywiHaHQkTX7Ar9EjqfbnR76/D3eQExlm7mfVwITEftw5WRyJX3H7KsRZ6V2ogcwwIXA/YnSy1s8nkFpa4V2DkKnAF8HxrV4ONUsAx5BlLUX8Yh7HjmdWwLc736ehlgOXoms2QlR9KXA2xDFHoUozGpgLOJmuo97f3fgnxCF37BZf9ggPISsq89PlH651YOpRdsqtDumvhh4H60f52LgAcS77UZEAV9PlF4KEMqVsyInsmYM4pq6OeKu+n5kfXuQu7RVjlMrEX+RExOl57VoDIPSakUZkMiag5Fj2s1aNIS5wB+AmxA77VJAtfJxG1kzEZnZpwFHAdsA2yKegtXLlmbwOOLUNSdRenET+x2StlPoyJoYOelrJiuAxxAzYMXXeE27RoxE1oxDliFTgS2QIIOjkSXLFk0axrPI53V9ovQ/mtTnkLSNQkfWdCGP9WYekCwFrgJuAO5OlH6tiX0HI7JGIZEwuwCfQJZpO9IXKZMXrwB3AGcmSv8t577qoi0U2jkSPd6k7l4GrgcuTpR+oEl9NpXImh2BdwJfQ7wLN82xuxXAw8BJidJ/ybGfumi5QkfWHApc24SuVgPnAL8A5rXrciIkkTXTEVPn6YiPy9Qcu5sHfBn4XSs/25YqdGTNqcC5OXezCvheovSZOffTtkTWbAK8C3ETODrHrpYBpyJKPT/HfmrSMoWOrLkEOCbHLuYjhwE/SZRelmM/HYOz6/8z8CHgUPI5xFmFeO79DHii2d57LVHoyJqb6bOp5sElyPLimU5zrmkGzmf8A8C3kTV2aMVegfiDnJcoPTuw7EFpukJH1iTAu3MSfydwWLvZRtuVyJq9gX8FPkz40LQVyPdxfqL0HwLLrklTFTqy5n5gz5zEH54o3YzN5bDCHdjsiSzPtqYvEU4IViFuAGcAtzXjadk0hY6smQ3snYPoaxOlD89B7ogismZTJOrnY0hUfCh6gBQ4OVH6fwLKHZCmKHRkze2E961dDByXKH1dYLkjFne4tTFifjsJOVYP4W++BnFu+vdE6dsDyKtJ7godWXMtsqMOye3A8YnSTwaWW+CIrPkCotS7EMZPZBVwN3BGovS9AeQNSK7RHpE1PyGsMvciByMHF8qcO79AXHcvCyRvAyQvyimRNSV3XB+c3JzJI2u+CZwYUOSbwP9NlL4woMyCGiRK90bW3Il4Hr6AxBlmZSzwQeAlJEL/+QAy1yGXuySy5ijg1wFFLgKOTJS+NaDMgjpxaXyPAc4mTKDFYuBbwKWhD72CK3RkzZ7AnICynwPeXywxWk9kzUlAjCwfsjIXOCr0ejqoQkfWTEAGGioJ4hPAO4v8x+1DZM1ngYsIk631UeA9Ib/f0JvCBwinzH8FdimUue34NRIxEyKucBfgIhdyFoRgCh1ZMxOJfwvBHGD3Sv2SgvYhUdomShskCWYIpf448B3nOJWZIEsOF9AaKn3UfcA+hVNR+xNZczjiCDYxo6inEGeyy7JOYqFm6FDK/Gdg/0KZO4ZrgWOB15EUDb7MQLJgbZ91QJln6Miau5CSDll5CNkgvB5AVkETcaeKFwDjM4jpQXyov5jFhzrTDB1ZowmjzHOB9xXK3JkkSl8CnIWc5PoyGjgB+LzzKfHCu6HbmV7l276K5ciaufBh7mASpWcBPwgg6jxgX9/GWWboSwjjtLJHq+LPCoIzE7FRZ2ESUI6s2cansZdCR9ZsCXzap20/PpEo3az0BQX5swrJVHoj/ssPhUQ0eUU1+c7QczzbVXNxovRvA8gpaBPcZm4+sp7+UwZRmyO26YZTwTWs0JE1X0Xyq2XhtUTpkJ54BW2CM7k+jOyv5mYQNQM4K7KmocyrDSm02wjGjbSpQSfkeS7wxFXU+hWy9PCtrmWRyPR9XVGoumh0hg6RFOYHhUVj+ON8cGbivzxVyEHLUTRwaFP3wYor8r4cqPtuGYBnEqWL2XkEEVlzIHKiuHEGMUclSl9ez4WNzNDnkk2ZLR1YhKYgM48hVWuzcFxkTV2Ob40odNaczaclSj+XUUZBh5EovQD4DZIs05fdgf9Tz4V1LTkia85EkoX48kaidJZz/rahnOoZwMGInXU2sCoumQfKqVZxyRROVTWIrLkU+EwGESniuPbKYBcNqdDuXP11JMDRl70TpUPYrltGOdVHIIGdO1S9vRwpGPRz4Oq4ZP7airG1O85K8X4k4//2+DnFrULyhfw8UXpVrYvqUejvIVWofHkwUXqPDO1bSjnV45AcbUM98u4ErgB+EZfMsCgEHxJXRiNGcun5chNw6GAKXc8aOosyA3Rsmq5yqicibq31rN/2R/YZR5RT3W61BluOK7h0OpClHstHGMLlYlCFdgGRWbgxUfqZjDJaQjnVGyNBnG9toNkOyGPxbbkMqsNx699zkWWaLwdF1tScMIaaob+doWOLFLDpOMqp3gTZhLylwaZdwNuBw4IPavgwG3g6Q/sPA7vV+mVNhXZpVrOExFzpjkA7inKqN0UKGG3pKWIMcEo51TuFG9XwIVH6YSTDv69FaAJwQmTNgBW+BpuhjyFbiNaXMrRtCeVUb4HER2atGrUhUta4YGBuRBJu+ih1F1I+esAMToMp9KkenVV4qNP8Ncqp3hrZsIRI+D0KKatWMDBLgbvwnzB3okau8QEV2i03fB+5IPXxOoZyqrdD1nUh8rZVyLvoZcfizG7fBx7xFGGp4RtSa4b+ARmWG83I1B6Kcqp3RJYZoRUwCSxvWOH2V9ch0d6NooAPDpRxaT2Fdhcd79FJBZOhbVMpp3o3xHkmdEq0VXHJ3BxY5nDkeuS01YcDgU36vznQF5l1M3NaxvZNoZzqvYEHcxKfxdw5YkiUfhA5XfVhOvDR/m8OpNBZMu7PS5ROM7RvCuVU74PYQ/NgIRKKX1Afvq6ligFywqyj0K5MwOc8OwD4Yoa2TaGc6v2Be3IS/xLw1rhksrhKjjSuQWqv+PDByJpdq99YR6FdgGOWJcddGdrmTjnVHwTuyEn8PGC7uGSKMsyN0YWkTvZhIrBtf2FriawpIScxPjyaKJ3ljD5Xyqk+GLglJ/Fzge3jkvHd4IxYEqXfRAoTveHRfBxwtAsPBNZfQ++TYWxta90op/pw4IacxP8DmZmLXNb+PIdYm3zYmio97q/QWZyJ8pr9MlFO9ZFICFAePBaXzIwiUiUbidIvIG66Puzl/gFVCh1ZsxFScsuHNxOlfRf2uVFO9RfwNwsNxaNxyRRuouHIkjR9bQBt9Qy9ewaBbZcGt5zqLyL5hvPgobhk3p6T7JHKbKSEsg8HVHykqxX6HRkG01b1A8up/gYSv5YHD8Qlk+XmLxiY2UjcoA87Ix6OwWbob2VoG5Ryqs9AMmDmwf1xyeyZk+yRzhxggWfbnZEEj+sodM0ogCFYjexSW0451WcDZ+YkfnZcMnsNfVlBBnw3hqMQa4cotAszX8/Ro07Sdii/Vk71eUgQZh4kccm8KyfZBcIqpGiUD6uBF6Fvht6QficuDfCiZ7tglFP9I+DknMTfHZdMFvt8QR24U+p78NsYrjtDI3FwvhnXb/NsF4Ryqn9Kfj4kd8Qls19OsgvW5zX80u92A++MrOmqKPRURMt9aNkMXU71pcBxOYm/NS6ZA3OSXTAAidKPIsnSfdg2Ubq3otCN5J6oZs2oVb2+C/lMlFN9JdlypQ3GDXHJfCAn2QWD4+PToYD3RNaMqyj0Fzw77566oPmZCsqpNsCnchJ/dVwy2vXTVU71BpXXVf0PGJ5WTnX3UNcUDImvn3o3MFq5ZIy3IiEtjbLmfYsnbf2dKQc0bdlRTvUfkcR/efFDYCskC9JCZPc9Dkk8s9y9fh7xfR6FRDBPQJLSjHPvPwZMcb97FJiMrA+XAJXE8eOBzVwfU4CX4pJZUE71tLhk5ru/daO4ZN5wr6cAPXHJLC2nesxQ+fPKqR7ViX7ZkTWfBi6l8bC45cAuypnsnsLPytHzjsdWjrv4bUc05YMrp/o+oB3MZ5a+IOJViJL2ZyWy2V6ObLjHIz7TaxAFrnxhXcCb7v8XkaDR0cATwEbu5zWIWXUL5MZ4CskGuxSpOrUSubnmIo/sdyGFnZ5wv98EubFeQdI0POPkrkTcFrZCoqi73N/1KNAdl8zznp+PN5E1Ef5RLLsrJ+TvSK6DxrDclHTp9eK68qCc6oeRNFsFjdFL381TecKAPGWmIU8NhTxFQBS8B3lyXAncF5fMH5o1WFcD8wHk5m0ECxwwyoVd+aF41rttA5RT/XsKZfal+tFdnXdka/d//wO1SmL6yYhLw4Jyqk8HLm/SEmY0jSszyE25XZczaPtm13/Ts13dlFN9AJJGtaD5dCOK/0vg35rU50r8895t1uWS3mUpY5sbzrKQl3N+QWPMKqc6a3rletgGf4We2IU8knyrW+VtmhpL2PRcBf50AzPLqc47Z998/LIpATzd5VIy+QZ3LvVsVy+7k62UXEFYpuJZVL4B1uB3at0L/L0rsmYs/o7Vk4e+JBPLGNgkVtAaNgKOLqd6vZxyAVmNXwSUBaZ2Icrsu7nzTXlQLynwl5z7KGiMCYh9PS9W4pdr0AK2K1F6DfIo8REROslhfzYA7su5j4LG2Jp8906+cYWjgAldLhe038ZLMc2z87pwx74X0gY+1wVrGY31XqLWwxj8N4Xju5Dwcd9olSzFOOsiLpknEBfRjqvXMky5Nt7Z5Hn+8AZ+S5pe4LWuROnn8Q9OzFqUvC7ikvk98En8XAsLwnJSzvJX4zdDdwFLu1yFz7menTctY1BcMr9DMqMuaVafBevxo7hkXs65jxnUKDdRBxO6kKna19bb1CjouGSuRcKtcj9yL1iPOcBXmtDPthnaLhqVKL0isuZZ/Ko25Wm+GZC4ZK4op3o1cHWO3VyBeHxtjBRPmozcRE+7/6cAixCHqc3c622RYGNb9d4L7uduoIQ8St9EKs2+idhbNwNWIN5tYxBbbxd9m6PKPqXiVtqfWu6rIbksLpm8ooP6c3CGtktGOQf/eazr41sv20TWTE2UfinDIHz4LRKx8nPCH40vR3yOfxyX+jY/5VR3xyWznkmpnOpxlTS65VRvHpfMwnKqJyHKtyguGVtO9XjkSTgWUe5exAd5CeK7MBZ4Eln6lZAb6VXERDYZUdqJ9OVw66XPD7oXUeidkZtEIa7AoxFT1ubAYid/KeLJNgPZN01G8rHMoy/X8kL6glUfBy6KS6aZRaCyLGOXKec+ehJ+qbN6gB0SpZ/NMAhvyqk+Fokw8fUWrMVryCx9diV6pJ0op7orLple91pVsp/2e390XDI95VSPBVb2v74S9VJO9ThgfFwyL5VTvQMwKi6ZlpUViay5Bb+koa8Dm1Qc/PcDbkIed42yT6J0y0qYlVP9r8B/5SB6EfIkOCMumcIO3iQiax4Cdh3ywvW5KVH6o5WTvhX4bwzf59kuFD8F/iUHuVOAQ4BvllPtd5Ja0BDOr8g3A8Fz0Hdm/iASb+ZDS79s97j9GeKAHtr6MRX4Z+Dfy6n2PXwqqJ8u/PPDPFQRALIQ993YHRhZ09IvOy4ZG5fMj4CZiGE+JJOBY4DTy6nO27twpDMdf4vN09Cn0N3App6CJuC39g5OXDLnAt8ILFYhy49PAacVM3Wu+OYoX4MrolpR6F7EROPDNMSu2i5cAJyag9xpwFHAV8qpzlI+oaA2vrbuXmQfuFahVwOPeArrpj1yZVRYHZfMLOAs/AMXarElcCLwNWfuKgiEMx/7JsZ8Hhd11QVrU5lmqXu9W6Z0CAGp2GTjkjkDODeHLjYDjgW+4Q5MCsKwK/6HZPMSpXth3ciAO/Ev/pN3nJkvM5GZOjTTgM8CXy2nOu+onZHCxzK0/f+VF9UKXUkr5YNvGoRccUfVZwOzCD/GbZDlx4mVhI4Fmdg3Q9u1qS6qFXoZ8Hv8vvgJwHszDCg34pLpiUvmVORoP7S765bAl4FTCqX2J7JmQ8A3ffFLidJPVX6oVmgL/A2/AMUJ+BcdagpxyXwFsYCERCHLj2MRpS42in5kWbatY8xYq7xuY2jAO1/d5yJrtvIfV1M4nXzqF04HjgeOzTnEf7jyafwmUhB/m7X0F9KLFGP3YQpiAWhbnJtnGbgE/+jiWrwF8VosinI2zuc92/XSL1XcOgqdKL0EuAa/L3sacLzLlde2xCWzOi6ZY4FfBxatED/jTwSWO6yJrBmD/3K1l34heQNN8/fjbxHYi85J3XUCEiAQklHA8eVU+3qMjUSuyND2ukTpdXx3BlLoFCnV5mMR2A34VLscsgxGXDIrkBi5ywKLHkP+GaWGBa56xIcziFjPD34ghe5BzHc+StkFfBx/F8CmEpfMMqRg0nUBxY7Gz0F9JHIQrui8J7f3f2M9hXZT+A34+RZ3IQ7/23i0bQlxyaxCcn78dqhrG6Alpe46kHMytP1h5bi7mlqmEoW/X/Ek4OTImo7xc3AniscRZqbuRYruFAyCC87OcnZx3kBvDqjQidJzgTsydLYn/v7VLSEumVeR5cctGUVdHpeMb262kcT3M7Rd6DJ+rcdgxuw/Zuhwb/KJ88sVp9SHAlnC9k8LNJxhi5uds9RsubzWLwZT6GuQOne+HBFZE3WCxaMal4vjEPxu6MvjkpkXeEjDkU+QbTP4H7V+MZhCv4JU9PS1SU8D9nNH6h2Fs358FnGprZd7gaPzGdGw48oMbR9PlH6h1i9rKrSzdtwx2DVDMBaYGVnT1k5LtYhLZiGSlupqJBqi1o35GjJj7NeJpYibTWTNuWRLmF5zdmYowW65cD6y3vE9AfwdcMJgd1U7U071KMR55t3AYUiKrG7k8OQ64IK4ZB5o3Qg7B+cWkTUsboNE6Zqb7qEUuhspenkpYo7z4QXkhrh+ILthJ1BJseWiU7aIS+bJVo+pE4msuRjxSvTlxETpiwe7oK6pP7LmBrJlhbwDOChROs9SBgVtTGTNpkgiSO+6PInSQ+prvcIvRCJrfTkASVZeMHK5gQzKDJxZz0X1dpCS7fRrDbCPW8IUjDAia/YmWyB1D/Ddei6sS6ETpec7gb6Fe7oRJ+73eLYv6GxmZ2x//mAbwWrqfgQkSt8N/CfZoqdnRdbsnKF9QYcRWbOeR1yjJEp/vd5r61Zot1z4A/DUUNcOQgmJPZySQUZBhxBZ815k/5SFsxu5uGEDd2TNTODbjbar4mnga4DpxFPEgvpw3pYLyVYyZEWidEO1MH12nWeRzXlnupMxPYOMgvbnVrLXvzm80Qa+RcJ/TDYz3tuBX7kEIwXDjMia0/CrqlbNg4nSNzXaqGGFdqd9CY057gxEBFwUWdMWuaULwhBZsy/ZIlEqfMSnkZehO1H6RcTQndVV8vPAqS6UvaDDcZv9uwOIutDpWMNkOYZ8Csnr5puxtMKXkZQCBZ2Pb52edUiU/rJv2yxHkSBRt+eRraj8ROCEyJrjXCRDQQcSWfN0IFGZ1t6ZFChR+jXEWfsv+B+4dCGVT48HDm33zEsF6xNZcyuwXQBRVyRK/zmLgBAz4hOI89JisqWr3ROpjeJTRbSgRUTWXEWYWpXP4F9jZS2ZFdpZPa5FlDpLJIIC9gC+HllzSNZxFeRPZM0lwBGBxO0Xwl8+aABrZM1lSHRHFtYg8XkX0MFBAcMdp8zHBBL3uUTpS0MICp2y6yRgYzxtiI5upBrSWKA3subG/gn5ClqHC8v7FQGWB47fhFJmCLOGrmYpUqjn3gCy9gC+R/YZvyAQkTWjkBjRUMq8IFH6k4FkAYEV2jkbPQL8AAkKyEI3sANwVmRNlqQkBQGIrBkHzAE+GlDstICygMBr6ArO0+pLSHBs1jIVFjm8+TZwUaK0b5BBgSeRNdsgecNDpnebkSjtWy2iJrkcZCRKvw78FMmSvyCjOIWkDIiB7xQOTc0lsuYwpO5OSGXWeSgz5DRDV4ismYbkejsSCFH03SI3yfeBxwoLSL5E1swCTgks9tRE6VmBZa4l97xzkTXbAt9ClDpE2TOLVA69EriqSI0QHudk9DDZl4v9+e9E6Sx5OYakKYkU3RrsHCS3x8RAYp8ErgfOTpReGkjmiCey5msMkW7Lk1sSpT+Ug9x1aFpm0Mia6Ujk+EGIrToUtwM/Aea4vNYFHrgchNeTT/WFmxOls9RSqZumprqNrNkB+CagCTdTgyRMfBEJqLzV15d2JOLMcScjRUnz2HDfABzSrPjRpudujqx5K/B1JEdwSKUGqVdugBsSpa8JLHvY4aJLvosUjs9DF64Ejmrm5r0lycjdRvFUJAhyamDxFvH8+39IDby03iQlIwUX9hbSsWggfgoc3+zI/pZl13dr6kOQx13wEyPHn5HYxzhROqs9vONxS74LyddFtwc4J1F6Zo591KSl5SIiazZHNolnkW8puPuRIo13J0o/nmM/bYdzJtoRsScfm3N3y4B/SZS+Kud+atLy+ieRNWOBfYD/JkzUQy1WIIlPZgEPJUrfG1mjhnOym8iaHRH3g8OBLXLubgFwRKL0PTn3MygtV+gKbrP4CySmLM8spSuBRUglpRuRlAyrh4Niu/C1dyAb7qOBLZvU9d+AjyRKP9ek/mrSNgoNEFmzBeKz8X6aU+dwLvAP4JfAA8BTidIrmtBvcCJrPoPk4N6LsHb+ofg1cHS7uCG0lUIDRNZMRtIaHIlkWGrGGJciwQ6/QmabJ4FXkbwjL7bLl1WNO54+CKmtfgSt+S4/mSj9mxb0W5O2U2hYu65+B5LMJvfj0ip66fNAXIhsci5FDm1uAd5IlA6Se6Ieqtf4kTW7IPbig5Fl2WTERNmKJPJ3AQe2443elgpdwc3WZyAZlnyLFmWlouRPIp/XjUiE8jykqsEypFRvRfGqlbCr8qX3e7/69QZIXXWFKOkUxPS1GbJ82B2JENmgKX/t0ASL/8uDtlZoWJuX+kTgw2SLVcyDp5H16mz3egWieOOR8mU9wN+ROodTEEvAi4iJchRi1SkhN+u2yGw7lr79w2rCx3368hdg/0TpLEmFcqftFbpCZM1OSHXXLxH+yLwZVC9nVtE+M+5QzAfKneJK0Emptx5PlD4dMUfdg2zkOonqz7oTlHkF8HPg3Z2izNBBM3QFd/K1DWLaO4fwviAF8Fek+u+fWj2QRuk4ha4msmYGEjy7F5IfryA7Q1ZrbWc6WqEBImsmIRurkxET3zg6aynVatYgG9dzEqWvbPVgstLxCl1NZM3hwAeQzeNYhtnflwOPIOmQrxsuYWzD6guv2H0jaw4CPgYcSn6uqZ3MBUgxy5b7XoRmWCl0Nc5RZwZyjL4bki9vJPMM4pAVJ0ovavVg8mLYKnQFp9hTgV2RZcjBSDHIabTPoUUe9CKROwlifrsLWDIcvAoHY9grdH9cmrJJyHH6XogvdjM8+5rJ1Ug83y2J0stbPZhmMuIUukJkzahE6dWufO/WiIJvB7yF1jj8ZCFFiqHenih9basH00pGrEL3J7JmU6T40eGITftA5ABnC/q82trh81qBLB/uQdIWPwssTpR+tZWDahfa4QtqS1xk9LaIU9HbgZcRD7iPIw5J0xEnpA0RhQ/xWa6h7+mwADkiH4OY1+YANwO3AbaIZB+YQqEbJLJmQqL0ssia7ZHcbxsC70KUexKybBmPuJa+CrwNmVUBdkFSAy9CbpY1wEtIopyHkRn3DcTL7tVKQG9kzehCgQuaRnV9RRecsM77kTXdzg2WyJpJVe9Pdr4pBYH4X1ZhANYXi0eFAAAAAElFTkSuQmCC");
+    --ow-arrow-next: url("data:image/png;base64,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");
+
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    /* Same black as the page. A different fill here showed up as a grey
+       frame down the rails either side of the artwork. */
+    background: #000;
+    color: var(--ow-text);
+    /* Square: the stage inherits this radius, so any rounding here takes the
+       corners off the artwork. */
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, .18);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .ow-reader * { box-sizing: border-box; }
+
+  /* ─────────── stage layout ─────────── */
+  /* The title sits above the reader as its own thing and spends none of the
+     reader's height — every pixel of the frame is manga. On a wide screen the
+     controls live in the rails either side of the page; on a phone, where
+     there's no room for rails, they float over the page's bottom corners and
+     fade out when you tap the middle of it. */
+
+  .ow-reader {
+    position: relative;
+    height: 78vh;
+    min-height: 320px;
+    z-index: 0;
+    isolation: isolate;
+    transition: max-width .18s ease;   /* eases between a page and a spread */
+  }
+
+  /* In an iframe the frame *is* the viewport, so 78vh would leave a band of
+     dead space under the page. Fill the frame instead, and drop the rounded
+     card look the standalone page wants. */
+  /* Fills the frame it's given, edge to edge. If a site header ever overlaps
+     the top again, put a little height back and add the same amount as
+     margin-top. */
+  /* Before the first page is measured there's nothing to ease between, and
+     animating from full width is the flash we don't want. */
+  .ow-reader.ow-sizing { transition: none; }
+
+  .ow-reader.is-embedded {
+    height: 85vh;
+    margin-top: 0;
+    min-height: 0;
+    max-width: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* The builder's preview gives the reader a frame of its own. The title
+     shares that frame: it takes the line it needs, the reader gets everything
+     that's left. A website never sees this — the class is only added when the
+     embedder asks for it. Kept after .is-embedded so it wins where both are
+     set. */
+  html.ow-fill, body.ow-fill { height: 100%; margin: 0; overflow: hidden; }
+  body.ow-fill { display: flex; flex-direction: column; }
+  .ow-reader.is-filled { flex: 1 1 auto; min-height: 0; height: auto; margin-top: 0; }
+
+  /* What you're reading, sat on the reader — same width, same black, no gap
+     under the line. None of the reader's height is spent on it. Nothing in
+     here can be pressed. */
+  .ow-bar {
+    --ow-text: #f2f3f5;
+    --ow-dim: #9aa0aa;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 8px 12px 0;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    pointer-events: none; /* it says something, it doesn't do anything */
+  }
+
+  /* Where the controls live. On a wide screen they stand in the rails beside
+     the page — page counter down the left, chapters and view mode down the
+     right — so they cover none of the artwork and spend none of its height.
+     A phone has no room for rails, so there they fall back to the bottom
+     corners of the page, floating, and fade when you tap the middle of it. */
+  .ow-hud {
+    position: absolute;
+    bottom: 0;
+    z-index: 16;
+    display: flex;
+    padding: 10px;
+    pointer-events: none;   /* the gaps fall through to what's underneath */
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  .ow-hud > * { pointer-events: auto; }
+  .ow-hud-left { left: 0; align-items: center; gap: 6px; }
+  /* Chapters on top, view mode under it — one column in the corner. */
+  .ow-hud-right {
+    right: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .ow-hud.ow-hidden {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  /* Out of the way means out of the way — an invisible button mustn't still
+     be sitting there catching clicks meant for the page. */
+  .ow-hud.ow-hidden,
+  .ow-hud.ow-hidden > * { pointer-events: none; }
+  /* The title itself, centred in its row. */
+  .ow-bar-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .ow-bar-title-in {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .ow-bar-series {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--ow-text);
+  }
+  /* The chapter keeps its full width when the bar is tight — the series name
+     is the part that can afford to be trimmed. Same size and colour as the
+     series name: the dimmer, smaller line was hard to read. */
+  .ow-bar-chap {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--ow-text);
+  }
+
+  /* page counter — "3 / 19" on one line over a phone's bottom-left corner;
+     on a wide screen it stacks, current over total, inside the left rail,
+     which hasn't the width for anything longer. */
+  .ow-count {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    padding: 3px 7px;
+    border-radius: 8px;
+    background: rgba(16, 17, 20, .6);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    pointer-events: auto;
+  }
+  .ow-count-cur { font-size: .8rem; font-weight: 700; color: var(--ow-text); }
+  .ow-count-sep { width: auto; height: auto; background: none; }
+  .ow-count-sep::after { content: "/"; margin: 0 3px; color: var(--ow-dim); font-size: .72rem; }
+  .ow-count-tot { font-size: .72rem; font-weight: 600; color: var(--ow-dim); }
+
+  .ow-progress {
+    position: relative;
+    width: 3px;
+    height: 34px;
+    margin: 0 2px;
+    background: rgba(35, 38, 43, .8);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .ow-progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0;
+    background: var(--ow-accent);
+    transition: height .18s ease;
+    border-radius: 4px;
+  }
+
+  /* chapter picker trigger: icon + small chapter-number badge */
+  .ow-chap-wrap { position: relative; }
+  .ow-chap-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 8px;
+    background: var(--ow-accent);
+    color: #fff;
+    font-size: .62rem;
+    font-weight: 700;
+    line-height: 15px;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  /* chapter and page popovers — both rise from their button; the chapter one
+     opens leftward out of the right rail, the page one rightward out of the
+     left. The chapter list is allowed to be properly wide: a squeezed menu is
+     what trimmed the chapter numbers off, and a menu that names things
+     shouldn't have to. */
+  .ow-chap-pop, .ow-page-pop {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    top: auto;
+    right: 0;                 /* opens leftward, so it can't run off the edge */
+    left: auto;
+    width: max-content;       /* as wide as the longest chapter name, no wider */
+    min-width: 0;             /* …and no minimum padding that out again */
+    max-width: min(440px, calc(100vw - 24px));
+    max-height: 70vh;
+    overflow: auto;
+    background: var(--ow-bg-2);
+    border: 1px solid var(--ow-line);
+    border-radius: 0;         /* square, like the stage it hangs over */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .4);
+    padding: 0;               /* rows run edge to edge */
+    z-index: 20;
+    display: none;
+  }
+  .ow-chap-pop.is-open, .ow-page-pop.is-open { display: block; }
+  .ow-chap-pop::-webkit-scrollbar, .ow-page-pop::-webkit-scrollbar { width: 8px; }
+  .ow-chap-pop::-webkit-scrollbar-thumb,
+  .ow-page-pop::-webkit-scrollbar-thumb { background: #3a3e45; }
+
+  /* The page list hangs off the left corner, and its rows are short, so it
+     lays them out as a grid of numbers rather than a long column to scroll. */
+  .ow-page-wrap { position: relative; pointer-events: auto; }
+  .ow-page-pop {
+    left: 0;
+    right: auto;
+    width: max-content;
+    max-width: min(320px, calc(100vw - 24px));
+    display: none;
+  }
+  .ow-page-pop.is-open {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(44px, 1fr));
+  }
+  .ow-page-item {
+    padding: 7px 6px;
+    background: transparent;
+    border: 0;
+    color: var(--ow-text);
+    font-family: inherit;
+    font-size: .78rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    cursor: pointer;
+  }
+  .ow-page-item:hover { background: #23262b; }
+  .ow-page-item.is-on { background: var(--ow-accent); color: #fff; font-weight: 700; }
+
+  /* One chooser for chapters and pages. It hangs in the middle of the reader
+     so a narrow rail can't clip it. */
+  .ow-jump {
+    position: absolute;
+    left: 50%;
+    bottom: 64px;
+    transform: translateX(-50%);
+    width: min(520px, calc(100% - 24px));
+    max-height: min(70vh, 440px);
+    display: none;
+    grid-template-columns: minmax(148px, 210px) minmax(0, 1fr);
+    background: var(--ow-bg-2);
+    border: 1px solid var(--ow-line);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .4);
+    z-index: 30;
+    overflow: hidden;
+  }
+  .ow-jump.is-open { display: grid; }
+  .ow-jump-chapters,
+  .ow-jump-pages { overflow: auto; max-height: min(70vh, 440px); }
+  .ow-jump-chapters { border-right: 1px solid var(--ow-line); }
+  .ow-jump-pages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    align-content: start;
+  }
+  .ow-jump-chap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    padding: 2px 6px 2px 2px;
+    color: var(--ow-text);
+  }
+  .ow-jump-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 6px 8px;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-family: inherit;
+    font-size: .82rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ow-jump-chap:hover,
+  .ow-jump-page:hover { background: #23262b; }
+  .ow-jump-chap.is-on { background: rgba(10, 132, 255, .18); color: #fff; }
+  .ow-jump-page {
+    padding: 8px 4px;
+    background: transparent;
+    border: 0;
+    color: var(--ow-text);
+    font-family: inherit;
+    font-size: .78rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    cursor: pointer;
+  }
+  .ow-jump-page.is-on { background: var(--ow-accent); color: #fff; font-weight: 700; }
+
+  .ow-count { border: 0; cursor: pointer; font-family: inherit; }
+  .ow-count:hover { background: rgba(16, 17, 20, .85); }
+
+  .ow-chap-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 6px 8px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--ow-text);
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ow-chap-item:hover { background: #23262b; }
+
+  .ow-chap-name {
+    flex: 0 1 auto;          /* sits tight against its copy button, no gap */
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ow-chap-link {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;       /* square, like the menu it sits in */
+    color: var(--ow-text);  /* always readable, not a hover-only control */
+    cursor: pointer;
+    transition: color .15s ease, background .15s ease;
+  }
+
+  .ow-chap-link svg { width: 15px; height: 15px; display: block; fill: currentColor; }
+  .ow-chap-link:hover { background: #2d3138; }
+  .ow-chap-link.is-done { color: var(--ow-accent); }
+  .ow-chap-item.is-on { background: rgba(10, 132, 255, .18); color: #fff; font-weight: 700; }
+
+  /* buttons */
+
+  .ow-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    width: 38px;
+    padding: 0;
+    background: rgba(35, 38, 43, .72);
+    border: 1px solid rgba(42, 45, 51, .9);
+    border-radius: 10px;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    color: var(--ow-text);
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, opacity .15s ease;
+  }
+
+  .ow-btn:hover { background: #2d3138; }
+  .ow-btn.is-on { background: var(--ow-accent); border-color: var(--ow-accent); color: #fff; }
+  .ow-btn[disabled] { opacity: .35; cursor: default; }
+  .ow-btn[disabled]:hover { background: #23262b; }
+  .ow-btn svg { width: 16px; height: 16px; display: block; fill: currentColor; }
+
+  /* ─────────── stage ─────────── */
+
+  .ow-stage {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .ow-view {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  .ow-view::-webkit-scrollbar { width: 8px; }
+  .ow-view::-webkit-scrollbar-thumb { background: #3a3e45; border-radius: 8px; }
+
+  /* paged mode */
+
+  .ow-page-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    padding: 0;             /* no frame — the page uses the whole stage */
+  }
+
+  /* Fit-height has to scale the page down to the frame, so the wrapper needs a
+     definite height for the page's max-height: 100% to resolve against. Fit-width
+     keeps min-height only, so a page taller than the frame can still scroll. */
+  .ow-fit-height .ow-page-wrap { height: 100%; }
+
+  .ow-page {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+
+  /* Two pages side by side: they meet in the middle the way a printed spread
+     does — no gap down the gutter. In fit-height the halves aren't forced to
+     an even 50/50: a page whose artwork runs a different aspect to its
+     neighbour (a shorter export) was squeezed below the shared height by the
+     50% cap, so it drew smaller with a gap under it. Each page now fills the
+     height at its own width; object-fit keeps the art undistorted on the rare
+     screen too narrow for the pair. Fit-width still splits 50/50, because
+     there it's the width that's shared. */
+  .ow-page-wrap.is-spread { gap: 0; }
+  .ow-page-wrap.is-spread .ow-page { max-width: 50%; }
+  /* margin: 0 — the single-page auto-centre margins are flex auto margins here,
+     and they eat any spare frame width as a gap between the two pages. */
+  .ow-fit-height .ow-page-wrap.is-spread .ow-page { max-width: none; min-width: 0; margin: 0; object-fit: contain; }
+
+  .ow-fit-height .ow-page { max-height: 100%; width: auto; }
+  .ow-fit-width .ow-page { width: 100%; height: auto; max-height: none; }
+
+  /* scroll (webtoon) mode */
+
+  .ow-strip { display: block; }
+
+  .ow-strip img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    background: #0b0c0e;
+    min-height: 120px;
+  }
+
+  /* tap zones (page mode only) */
+
+  .ow-zones {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+  }
+
+  .ow-zone {
+    flex: 1 1 0;
+    pointer-events: auto;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background .18s ease;
+  }
+
+  /* The whole side is clickable; the arrow is there to say so. */
+  #ow-zone-left  { justify-content: flex-start; padding-left: 14px; }
+  #ow-zone-right { justify-content: flex-end; padding-right: 14px; }
+
+  .ow-zone-mid { flex: 1.4 1 0; cursor: default; justify-content: center; }
+
+  .ow-arrow {
+    display: block;
+    width: 44px;
+    height: 44px;
+    background: var(--ow-arrow-prev) center / contain no-repeat;
+    opacity: .92;
+    transition: opacity .18s ease, transform .18s ease;
+    pointer-events: none;                 /* the zone takes the click */
+  }
+
+  .ow-arrow-next { background-image: var(--ow-arrow-next); }
+
+  .ow-zone:hover .ow-arrow { opacity: 1; transform: scale(1.06); }
+  .ow-zone:active .ow-arrow { transform: scale(.9); }
+
+  /* Nowhere to go that way — say so rather than looking broken. */
+  .ow-zone.is-off { cursor: default; }
+  .ow-zone.is-off:hover { background: none; }
+  .ow-zone.is-off .ow-arrow { opacity: .16; }
+
+  /* Arrow rails beside the page — off on a phone, switched on by the
+     wide-screen block below. */
+  .ow-side { display: none; }
+
+  /* Fades away with the top bar when you tap the middle of the page. */
+  .ow-zones.ow-hidden .ow-arrow { opacity: 0; }
+
+  /* loading + errors */
+
+  .ow-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 3px solid rgba(255, 255, 255, .18);
+    border-top-color: var(--ow-accent);
+    border-radius: 50%;
+    animation: ow-spin .8s linear infinite;
+    pointer-events: none;
+  }
+
+  .ow-spinner[hidden] { display: none; }
+
+  @keyframes ow-spin { to { transform: rotate(360deg); } }
+
+  .ow-retry {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: #23262b;
+    border: 1px solid var(--ow-line);
+    border-radius: 9px;
+    color: var(--ow-text);
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ow-retry:hover { background: #2d3138; }
+
+  .ow-empty {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--ow-dim);
+    font-size: .95rem;
+    line-height: 1.6;
+  }
+
+  /* ─────────── desktop + tablet ─────────── */
+  /* The arrows get rails either side of the page, and the controls move into
+     those rails with them — the page counter down the left, chapters and the
+     view-mode switch down the right — so nothing sits on the artwork and none
+     of the frame's height is spent on furniture. The title keeps the row it
+     has everywhere. */
+
+  @media (min-width: 641px) {
+    .ow-reader {
+      display: grid;
+      grid-template-columns: var(--ow-rail) minmax(0, 1fr) var(--ow-rail);
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-areas: "left  stage right";
+    }
+
+    /* The controls stand in the rails: the same columns as the arrows, along
+       the bottom of the reader, clear of the page. */
+    .ow-hud-left,
+    .ow-hud-right {
+      width: var(--ow-rail);
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 0 0 12px;
+    }
+
+    /* The counter stacks to fit the rail — current over total. */
+    .ow-count {
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 9px;
+    }
+    .ow-count-sep { display: none; }
+    .ow-count-tot {
+      margin-top: 2px;
+      padding-top: 3px;
+      border-top: 1px solid rgba(255, 255, 255, .16);
+    }
+
+    /* Long strip: no page arrows to put anywhere, but the rails keep their
+       width — the controls live in them now, and the strip reads at whatever
+       width the reader picks for it. */
+    .ow-reader.ow-strip-mode .ow-side { display: none; }
+
+    .ow-stage {
+      grid-area: stage;
+      /* Square — this is the box the page is clipped to. */
+      border-radius: 0;
+    }
+
+    /* The sides still turn the page when clicked — they just don't draw an
+       arrow on the artwork to say so; the rails do that. */
+    .ow-zones .ow-arrow { display: none; }
+
+    .ow-side {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background: none;
+      border: 0;
+      color: var(--ow-dim);
+      cursor: pointer;
+      transition: opacity .15s ease;
+    }
+
+    /* On the rail the badge sits on the reader's own background, so it
+       doesn't need the softer overlay opacity. */
+    .ow-side .ow-arrow { opacity: 1; }
+    .ow-side:hover .ow-arrow { transform: scale(1.06); }
+    .ow-side:active .ow-arrow { transform: scale(.9); }
+    .ow-side[disabled] { opacity: .2; cursor: default; }
+    .ow-side[disabled]:hover .ow-arrow { transform: none; }
+
+    .ow-side-left  { grid-area: left; }
+    .ow-side-right { grid-area: right; }
+  }
+
+  /* ─────────── mobile ─────────── */
+
+  @media (max-width: 640px) {
+    .ow-bar { padding: 8px 8px 0; gap: 4px; }
+    .ow-hud { padding: 8px; }
+    .ow-btn { height: 40px; width: 40px; }
+
+    /* Cap it on a phone, but still only as wide as the chapter names need. */
+    .ow-chap-pop { max-width: calc(100vw - 24px); }
+
+
+
+    /* No hover on a phone, so the arrows stay visible on their own. */
+    .ow-arrow { width: 40px; height: 40px; opacity: .92; }
+    #ow-zone-left  { padding-left: 6px; }
+    #ow-zone-right { padding-right: 6px; }
+  }
+</style>
+
+<!-- What you're reading — its own line above the reader, outside the frame
+     the reader's height is measured on. -->
+<div class="ow-bar" id="ow-bar">
+  <div class="ow-bar-title" id="ow-bar-title">
+    <div class="ow-bar-title-in">
+      <span class="ow-bar-series" id="ow-bar-series"></span>
+      <span class="ow-bar-chap" id="ow-bar-chap"></span>
+    </div>
+  </div>
+</div>
+
+<div class="ow-reader" id="ow-reader">
+
+  <!-- ─────────── stage: the manga, full height ─────────── -->
+  <div class="ow-stage" id="ow-stage">
+    <div class="ow-view ow-fit-height" id="ow-view"></div>
+
+    <div class="ow-zones" id="ow-zones">
+      <div class="ow-zone" id="ow-zone-left" role="button" tabindex="-1" aria-label="Previous page">
+        <span class="ow-arrow ow-arrow-prev"></span>
+      </div>
+      <div class="ow-zone ow-zone-mid" id="ow-zone-mid"></div>
+      <div class="ow-zone" id="ow-zone-right" role="button" tabindex="-1" aria-label="Next page">
+        <span class="ow-arrow ow-arrow-next"></span>
+      </div>
+    </div>
+
+    <div class="ow-spinner" id="ow-spinner" hidden></div>
+  </div>
+
+  <!-- ─────────── arrows beside the page (desktop + tablet) ─────────── -->
+  <button class="ow-side ow-side-left" id="ow-side-left" type="button" aria-label="Previous page">
+    <span class="ow-arrow ow-arrow-prev"></span>
+  </button>
+  <button class="ow-side ow-side-right" id="ow-side-right" type="button" aria-label="Next page">
+    <span class="ow-arrow ow-arrow-next"></span>
+  </button>
+
+  <!-- ─────────── the controls ─────────── -->
+  <!-- The page counter: down the left rail, under the previous-page arrow, on
+       a wide screen — the page's bottom-left corner on a phone. -->
+  <div class="ow-hud ow-hud-left" id="ow-hud-left">
+    <div class="ow-page-wrap" id="ow-page-wrap">
+      <button class="ow-count" id="ow-count-btn" type="button"
+              title="Choose a page or chapter" aria-label="Choose a page or chapter">
+        <span class="ow-count-cur" id="ow-count-cur">—</span>
+        <span class="ow-count-sep"></span>
+        <span class="ow-count-tot" id="ow-count-tot">—</span>
+      </button>
+    </div>
+
+    <div class="ow-progress" id="ow-progress" title="Progress"><div class="ow-progress-fill" id="ow-fill"></div></div>
+  </div>
+
+  <!-- Chapters, with the cover mark and the view-mode switch under them: down
+       the right rail, under the next-page arrow, on a wide screen — the page's
+       bottom-right corner on a phone. -->
+  <div class="ow-hud ow-hud-right" id="ow-hud-right">
+    <div class="ow-chap-wrap" id="ow-chap-wrap">
+      <button class="ow-btn" id="ow-chap-toggle" type="button" title="Choose a page or chapter" aria-label="Choose a page or chapter">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <span class="ow-chap-badge" id="ow-chap-badge">1</span>
+      </button>
+    </div>
+
+    <button class="ow-btn" id="ow-cover-btn" type="button" aria-pressed="false"
+            title="Mark this page as a cover" aria-label="Mark this page as a cover">
+      <svg viewBox="0 0 24 24"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>
+    </button>
+
+    <button class="ow-btn" id="ow-mode" type="button" title="Switch between page-by-page and long-strip scrolling">
+      <svg viewBox="0 0 24 24" id="ow-mode-icon"></svg>
+    </button>
+  </div>
+
+  <div class="ow-jump" id="ow-jump">
+    <div class="ow-jump-chapters" id="ow-jump-chapters" role="listbox" aria-label="Chapters"></div>
+    <div class="ow-jump-pages" id="ow-jump-pages" role="listbox" aria-label="Pages"></div>
+  </div>
+
+</div>
+
+<script>
+// BEGIN MANGA LAYOUT
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.MangaLayout = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  var MODES = ['auto', 'cover', 'single', 'paired', 'start'];
+  function mode(page) { return MODES.indexOf(page.mode) >= 0 ? page.mode : 'auto'; }
+  function cover(page) { return mode(page) === 'cover' || (mode(page) === 'auto' && /(^|[\/_-])cover([-_.]|$)/i.test(page.name || '')); }
+  function single(page) {
+    var m = mode(page);
+    return cover(page) || m === 'single' || (m === 'auto' && page.width > 0 && page.height > 0 && page.width >= page.height);
+  }
+  // Logical reading order stays unchanged. RTL only changes the visual sides.
+  function groups(pages) {
+    var out = [], i = 0;
+    while (i < pages.length) {
+      if (single(pages[i])) { out.push([i++]); continue; }
+      if (i + 1 < pages.length && !single(pages[i + 1]) && mode(pages[i + 1]) !== 'start') {
+        out.push([i, i + 1]); i += 2;
+      } else out.push([i++]);
+    }
+    return out;
+  }
+  function visual(group, direction) { return direction === 'rtl' && group.length === 2 ? group.slice().reverse() : group.slice(); }
+  // Average narrow strips at the exact trimmed edge. White/flat margins cannot
+  // provide evidence of a join, and are deliberately reported as inconclusive.
+  function sample(data, width, height) {
+    function edge(right) {
+      var rows = [], active = 0, variation = 0, previous = null;
+      var band = Math.max(1, Math.round(width * 0.035));
+      for (var y = 0; y < height; y++) {
+        var row = [0, 0, 0];
+        for (var x = 0; x < band; x++) {
+          var at = (y * width + (right ? width - 1 - x : x)) * 4;
+          var alpha = data[at + 3] / 255;
+          for (var c = 0; c < 3; c++) row[c] += (data[at + c] * alpha + 255 * (1 - alpha)) / (255 * band);
+        }
+        if (Math.min.apply(null, row) < 0.9) active++;
+        if (previous) variation += Math.abs(row[0] - previous[0]) + Math.abs(row[1] - previous[1]) + Math.abs(row[2] - previous[2]);
+        previous = row; rows.push(row);
+      }
+      return {rows: rows, ink: active / height, variation: variation / Math.max(1, height - 1) / 3};
+    }
+    return {left: edge(false), right: edge(true)};
+  }
+  function seam(left, right) {
+    if (!left || !right) return {score: 0, informative: false};
+    var a = left.right, b = right.left, n = Math.min(a.rows.length, b.rows.length);
+    var error = 0, gradient = 0, ink = 0;
+    for (var i = 0; i < n; i++) {
+      for (var c = 0; c < 3; c++) {
+        error += Math.abs(a.rows[i][c] - b.rows[i][c]);
+        if (i) gradient += Math.abs((a.rows[i][c] - a.rows[i - 1][c]) - (b.rows[i][c] - b.rows[i - 1][c]));
+      }
+      var ai = Math.min.apply(null, a.rows[i]) < 0.9;
+      var bi = Math.min.apply(null, b.rows[i]) < 0.9;
+      if (ai !== bi) ink++;
+    }
+    var score = Math.max(0, 1 - (error / (n * 3) * 1.3 + gradient / (Math.max(1, n - 1) * 3) * 1.7 + ink / n * 0.25));
+    return {score: score, informative: a.ink > 0.05 && b.ink > 0.05 && Math.min(a.variation, b.variation) > 0.008};
+  }
+  function assess(left, right, candidates) {
+    var current = seam(left.sample, right.sample);
+    var reverse = seam(right.sample, left.sample);
+    if (!current.informative && reverse.informative && reverse.score > 0.92) return {level: 'warning', text: 'Pages may be reversed · the opposite edges look continuous', reversed: true};
+    if (!current.informative) return {level: 'unknown', text: 'Edge check inconclusive · inspect the artwork'};
+    var best = null;
+    (candidates || []).forEach(function (candidate) {
+      if (candidate.id === left.id || candidate.id === right.id || !candidate.sample || single(candidate)) return;
+      var check = seam(left.sample, candidate.sample);
+      if (check.informative && check.score > (best ? best.score : 0)) best = {id: candidate.id, name: candidate.name, score: check.score};
+    });
+    if (best && best.score > 0.84 && best.score - current.score > 0.16) {
+      return {level: 'warning', text: 'Possible wrong partner · ' + best.name + ' has a closer edge', suggested: best.id};
+    }
+    if (reverse.informative && reverse.score > 0.84 && reverse.score - current.score > 0.16) {
+      return {level: 'warning', text: 'Pages may be reversed · swapped edges look closer', reversed: true};
+    }
+    if (current.score < 0.56) return {level: 'warning', text: 'Possible edge mismatch · check the center seam'};
+    if (current.score < 0.84) return {level: 'review', text: 'Check the center seam · edges differ'};
+    return {level: 'match', text: 'Edges look continuous · visual review still recommended'};
+  }
+  return {mode: mode, cover: cover, single: single, groups: groups, visual: visual, sample: sample, seam: seam, assess: assess};
+});
+
+// END MANGA LAYOUT
+(function () {
+
+  /* ═══════════════════════════════════════════════════════
+     CONFIG — this is the only part you need to edit
+     ═══════════════════════════════════════════════════════ */
+
+  // Prefix put in front of every image URL (same proxy the rest of the
+  // site uses). Set to "" if you host the pages somewhere else.
+  var IMAGE_PROXY = "";
+
+  // Chapters always follow left-to-right order.
+  var RIGHT_TO_LEFT = false;
+
+  // Two pages side by side on a wide screen (a computer, or a tablet held
+  // landscape), the way a printed book falls open. Pages that are already a
+  // double-page spread stand alone, and so does a chapter's cover. Set to false
+  // to read one page at a time everywhere.
+  var SPREAD = true;
+
+  // The series name shown in the title above the reader. Left empty, the
+  // reader takes it from the chapter titles — "Example Manga — Chapter 3" gives
+  // "Example Manga". Set it here when your chapter titles don't carry the series
+  // in front.
+  var SERIES_TITLE = "";
+
+  // Default view: "page" = one page at a time, "scroll" = long strip.
+  var DEFAULT_MODE = "page";
+
+  // Which chapter a first-time visitor lands on: "newest", "oldest", or the
+  // exact title of a chapter. Someone who has read before resumes where they
+  // stopped instead — that's their saved place, and it wins over this.
+  var START_CHAPTER = "newest";
+
+  // List chapters in READING ORDER (oldest first). The reader opens on the
+  // last one in the list, i.e. the newest chapter.
+  //
+  // Two ways to give the pages of a chapter — use whichever is easier:
+  //
+  //   A) numbered files (easiest):
+  //        baseUrl:   folder + filename prefix
+  //        pageCount: how many pages
+  //        pad:       digits to pad the number to (2 → 01, 02 … )
+  //        ext:       file extension
+  //        start:     first page number (defaults to 1)
+  //      → baseUrl "…/ch05/page-" + pad 2 + ext ".jpg" gives
+  //        …/ch05/page-01.jpg, …/ch05/page-02.jpg, …
+  //
+  //   B) an explicit list:
+  //        pages: ["…/cover.jpg", "…/01.jpg", "…/02.jpg"]
+
+  var CHAPTERS = [
+  ];
+
+  /* ═══════════════════════════════════════════════════════
+     END CONFIG — no need to edit below this line
+     ═══════════════════════════════════════════════════════ */
+
+  var STORE_KEY = "manga-uploader-reader";
+  // Pages to warm ahead of the one you're looking at. Deliberately small: a
+  // first load should fetch the page on screen and little else.
+  var PRELOAD = 2;
+
+  // How close to the end of a chapter before the next one starts warming up,
+  // and how many of its pages to pull. Enough that the turn feels instant,
+  // few enough that nobody downloads a chapter they never open.
+  var NEXT_CHAPTER_LEAD = 3;
+  var NEXT_CHAPTER_PAGES = 2;
+
+  // When the reader is embedded in another page (the uploader's preview), the
+  // parent hands it chapters and page URLs via postMessage. Skip saved
+  // progress so the preview always opens on what the parent asked for.
+  var EMBEDDED = false;
+
+  // Pages the button in the corner has marked as covers, keyed by page URL.
+  // The filename stays the permanent way to make a cover — anything with
+  // "cover" in it stands alone for every visitor (isCoverPage below). A mark
+  // lives in this browser's localStorage, so it fixes the reading here
+  // without renaming anything on the host. Blob pages (the builder's preview)
+  // are marked for the session only: their addresses don't survive a reload,
+  // so there's nothing worth storing.
+  var COVER_KEY = STORE_KEY + "-covers";
+  var coverMarks = (function () {
+    try { return JSON.parse(localStorage.getItem(COVER_KEY) || "{}") || {}; }
+    catch (e) { return {}; }
+  })();
+
+  function setCoverMark(url, on) {
+    if (on) coverMarks[url] = 1;
+    else delete coverMarks[url];
+    if (!/^blob:/.test(url)) {
+      try { localStorage.setItem(COVER_KEY, JSON.stringify(coverMarks)); } catch (e) { /* private browsing — just don't remember */ }
+    }
+  }
+
+  var root        = document.getElementById("ow-reader");
+  var view        = document.getElementById("ow-view");
+  var stage       = document.getElementById("ow-stage");
+  var spinner     = document.getElementById("ow-spinner");
+  var progressBar = document.getElementById("ow-progress");
+  var fill        = document.getElementById("ow-fill");
+  var countBox    = document.querySelector(".ow-count");
+  var countBtn    = document.getElementById("ow-count-btn");
+  var pageWrap    = document.getElementById("ow-page-wrap");
+  var jumpPop     = document.getElementById("ow-jump");
+  var jumpChapters = document.getElementById("ow-jump-chapters");
+  var jumpPages   = document.getElementById("ow-jump-pages");
+  var jumpAt      = 0;
+  var jumpSeen    = 0;
+  var countCurEl  = document.getElementById("ow-count-cur");
+  var countTotEl  = document.getElementById("ow-count-tot");
+  var bar         = document.getElementById("ow-bar");
+  var barTitle    = document.getElementById("ow-bar-title");
+  var barSeries   = document.getElementById("ow-bar-series");
+  var barChap     = document.getElementById("ow-bar-chap");
+  var chapToggle  = document.getElementById("ow-chap-toggle");
+  var chapBadge   = document.getElementById("ow-chap-badge");
+  var modeBtn     = document.getElementById("ow-mode");
+  var modeIcon    = document.getElementById("ow-mode-icon");
+  var coverBtn    = document.getElementById("ow-cover-btn");
+  var zoneLeft    = document.getElementById("ow-zone-left");
+  var zoneMid     = document.getElementById("ow-zone-mid");
+  var zoneRight   = document.getElementById("ow-zone-right");
+  var zones       = document.getElementById("ow-zones");
+  var hudLeft     = document.getElementById("ow-hud-left");  var hudRight    = document.getElementById("ow-hud-right");
+  var sideLeft    = document.getElementById("ow-side-left");
+  var sideRight   = document.getElementById("ow-side-right");
+
+  // Wide enough to give the arrows their own rails and the controls their own
+  // bar, instead of floating both over the page. Matches the 641px breakpoint
+  // in the stylesheet — the two have to agree or the page gets sized for a
+  // layout it isn't in.
+  var wideQuery = window.matchMedia ? window.matchMedia("(min-width: 641px)") : null;
+  function wideLayout() { return wideQuery ? wideQuery.matches : true; }
+
+  var chapterIndex = 0;
+  var pageIndex = 0;
+  // Whether the last draw had room for two pages, so a resize knows when the
+  // answer has changed.
+  var lastSpread = null;
+  var mode = DEFAULT_MODE === "scroll" ? "scroll" : "page";
+  // Pages always fit the frame whole. There's no control for this any more —
+  // an embedder can still ask for "width" over postMessage.
+  var fit = "height";
+  var pageImg = null;
+
+  // Width ÷ height of the last page shown. Saved so a later visit can size the
+  // stage before any image has loaded, instead of starting full-width and
+  // snapping in once the first page arrives.
+  var lastAspect = 0;
+
+  /* ─────────── pages ─────────── */
+
+  function padNum(n, width) {
+    var s = String(n);
+    while (s.length < width) s = "0" + s;
+    return s;
+  }
+
+  function proxied(url) {
+    if (!IMAGE_PROXY) return url;
+    if (url.indexOf(IMAGE_PROXY) === 0 || url.indexOf("data:") === 0) return url;
+    return IMAGE_PROXY + url;
+  }
+
+  function pagesOf(chapter) {
+    if (chapter._pages) return chapter._pages;
+
+    var out = [];
+
+    if (chapter.pages && chapter.pages.length) {
+      // "base" is an optional folder for the whole chapter, so each page can be
+      // just its filename. Anything already absolute is left alone.
+      var base = chapter.base || "";
+      for (var i = 0; i < chapter.pages.length; i++) {
+        var page = chapter.pages[i];
+        out.push(proxied(/^(https?:|data:|blob:|\/)/.test(page) ? page : base + page));
+      }
+    } else if (chapter.baseUrl && chapter.pageCount > 0) {
+      var start = chapter.start == null ? 1 : chapter.start;
+      for (var n = 0; n < chapter.pageCount; n++) {
+        out.push(proxied(chapter.baseUrl + padNum(start + n, chapter.pad || 0) + (chapter.ext || ".jpg")));
+      }
+    }
+
+    chapter._pages = out;
+    return out;
+  }
+
+  function currentPages() {
+    return CHAPTERS[chapterIndex] ? pagesOf(CHAPTERS[chapterIndex]) : [];
+  }
+
+  /* ─────────── two-page spreads ─────────── */
+  //
+  // Pages are grouped into what the reader shows at once: normally a pair, but
+  // one page on its own where a pair would be wrong — a double-page spread
+  // that's already two pages wide in a single file, a cover, or the odd page
+  // left at the end.
+
+  // How wide a page has to be, relative to its height, to count as a spread
+  // that shouldn't be paired with anything. Manga pages run about 0.7; a
+  // two-page spread scanned as one image runs about 1.4.
+  var WIDE_PAGE = 1.0;
+
+  // width / height per page URL, filled in as images load. Unknown pages are
+  // assumed to be ordinary portrait ones — the common case — and the layout
+  // corrects itself the moment a wide one lands.
+  var pageShape = {};
+
+  function notePageShape(url, img) {
+    if (!url || !img || !img.naturalWidth || !img.naturalHeight) return false;
+    var ratio = img.naturalWidth / img.naturalHeight;
+    var had = pageShape[url];
+    pageShape[url] = ratio;
+    return had == null || (had >= WIDE_PAGE) !== (ratio >= WIDE_PAGE);
+  }
+
+  function isWidePage(url) {
+    var r = pageShape[url];
+    return r != null && r >= WIDE_PAGE;
+  }
+
+  // A cover reads on its own, like the front of a book. The builder names them,
+  // which is the only signal a page URL carries.
+  function isCoverPage(url) {
+    // The whole URL, query included: behind an image proxy the filename is a
+    // query parameter rather than the path.
+    return /(^|[\/_-])cover([-_.]|$)/i.test(String(url));
+  }
+
+  // The same question by position, so a chapter whose pages are blob: URLs can
+  // still say which of them are covers. A mark from the corner button answers
+  // first — it's the reader being told directly.
+  function isCoverAt(i, url) {
+    if (coverMarks[url]) return true;
+    var chapter = CHAPTERS[chapterIndex];
+    var explicit = chapter && chapter.layout && chapter.layout[i];
+    if (explicit && explicit !== 'auto') return explicit === 'cover';
+    var named = chapter && chapter.names && chapter.names[i];
+    return isCoverPage(named ? named : url);
+  }
+
+  // The shape of an ordinary page in this chapter — the first one we've
+  // measured that isn't a double-page spread. Manga pages run about 0.7 wide
+  // for their height, which is the fallback until one has loaded.
+  function typicalAspect() {
+    var pages = currentPages();
+    for (var i = 0; i < pages.length; i++) {
+      var r = pageShape[pages[i]];
+      if (r != null && r < WIDE_PAGE) return r;
+    }
+    return 0.7;
+  }
+
+  // Does this chapter put two pages together anywhere? If it does, the frame
+  // holds that width throughout — see hugPage.
+  function chapterPairs() {
+    var groups = groupsOf(currentPages());
+    for (var i = 0; i < groups.length; i++) if (groups[i].length > 1) return true;
+    return false;
+  }
+
+  // Is there room to stand two pages side by side? Landscape and big enough —
+  // a phone on its side is landscape too, and two pages there would be tiny.
+  var editorSpreadPreview = null;
+  var embedRevision = 0;
+  function previewGroups(pages) {
+    var spec = editorSpreadPreview;
+    if (!spec || mode !== 'page' || spec.chapter !== chapterIndex || !Array.isArray(spec.groups)) return null;
+    var next = 0;
+    for (var g = 0; g < spec.groups.length; g++) {
+      var group = spec.groups[g];
+      if (!Array.isArray(group) || group.length < 1 || group.length > 2) return null;
+      for (var p = 0; p < group.length; p++) if (group[p] !== next++) return null;
+    }
+    return next === pages.length ? spec.groups : null;
+  }
+  function canSpread() {
+    if (!SPREAD || mode !== "page") return false;
+    if (previewGroups(currentPages())) return true;
+    var available = ((root.parentNode && root.parentNode.clientWidth) || window.innerWidth) - stagePad() * 2;
+    var height = view.clientHeight || root.clientHeight;
+    if (!height) return false;
+    // Landscape and big enough. The height floor is what keeps a phone on its
+    // side out of this — it's wide, but far too short for two pages to be worth
+    // reading.
+    return available >= 700 && height >= 460 && (available / height) >= 1.0;
+  }
+
+  // [[0], [1,2], [3,4], …] — what's shown together, in reading order.
+  function groupsOf(pages) {
+    var exact = previewGroups(pages);
+    if (exact) return exact;
+    if (!canSpread()) return pages.map(function (_, i) { return [i]; });
+    var chapter = CHAPTERS[chapterIndex] || {};
+    return MangaLayout.groups(pages.map(function (url, i) {
+      var explicit = chapter.layout && chapter.layout[i];
+      return {name: (chapter.names && chapter.names[i]) || url,
+        mode: coverMarks[url] ? 'cover' : (explicit || 'auto'),
+        width: pageShape[url] || 0, height: 1};
+    }));
+  }
+
+  // The group holding the page we're on, and where it sits in the list.
+  function groupAt(pages, index) {
+    var groups = groupsOf(pages);
+    for (var g = 0; g < groups.length; g++) {
+      if (groups[g].indexOf(index) >= 0) return { at: g, pages: groups[g], all: groups };
+    }
+    return { at: 0, pages: groups[0] || [0], all: groups };
+  }
+
+  function startChapterIndex() {
+    if (START_CHAPTER === "oldest") return 0;
+
+    if (START_CHAPTER && START_CHAPTER !== "newest") {
+      for (var i = 0; i < CHAPTERS.length; i++) {
+        if ((CHAPTERS[i].title || "") === START_CHAPTER) return i;
+      }
+    }
+
+    return Math.max(0, CHAPTERS.length - 1);   // newest
+  }
+
+  /* ─────────── saved progress ─────────── */
+
+  function save() {
+    if (EMBEDDED) return;
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        chapter: chapterIndex,
+        page: pageIndex,
+        mode: mode,
+        aspect: lastAspect || undefined
+      }));
+    } catch (e) { /* private browsing — just don't remember */ }
+  }
+
+  function restore() {
+    var saved = null;
+
+    try {
+      saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    } catch (e) { /* ignore */ }
+
+    if (saved && typeof saved.chapter === "number" && CHAPTERS[saved.chapter]) {
+      chapterIndex = saved.chapter;
+      pageIndex = Math.max(0, Math.min(saved.page || 0, pagesOf(CHAPTERS[chapterIndex]).length - 1));
+      if (saved.mode === "scroll" || saved.mode === "page") mode = saved.mode;
+    } else {
+      chapterIndex = startChapterIndex();
+      pageIndex = 0;
+    }
+
+    // A link like …/manga#chapter-2 opens straight to that chapter.
+    var m = /^#chapter-(\d+)$/.exec(location.hash);
+    if (m) {
+      var wanted = parseInt(m[1], 10) - 1;
+      if (CHAPTERS[wanted]) { chapterIndex = wanted; pageIndex = 0; }
+    }
+  }
+
+  /* ─────────── rendering ─────────── */
+
+  // Chapters whose opening pages have already been warmed, so approaching the
+  // same boundary twice doesn't re-request them.
+  var warmedChapters = {};
+
+  function preload(from) {
+    var pages = currentPages();
+    for (var i = from; i < Math.min(from + PRELOAD, pages.length); i++) {
+      var img = new Image();
+      img.src = pages[i];
+    }
+
+    // Coming up on the end of this chapter — start the next one quietly, so
+    // turning the last page lands on an image that's already there.
+    if (pages.length - (pageIndex + 1) <= NEXT_CHAPTER_LEAD) warmNextChapter();
+  }
+
+  function warmNextChapter() {
+    var next = chapterIndex + 1;
+    var chapter = CHAPTERS[next];
+    if (!chapter || warmedChapters[next]) return;
+    warmedChapters[next] = true;
+
+    var pages = pagesOf(chapter);
+    for (var i = 0; i < Math.min(NEXT_CHAPTER_PAGES, pages.length); i++) {
+      var img = new Image();
+      img.src = pages[i];
+    }
+
+    // An embedder (the builder's preview) may have to go and fetch that
+    // chapter's pages before they exist at all — tell it we're close.
+    postPosition(true);
+  }
+
+  // The stage is black either side of the page; there's no reason for it to be
+  // wider than the artwork. Measure what the page actually takes and pull the
+  // reader in around it — a spread makes it grow, the next single page shrinks
+  // it back.
+  // Reading width for the long strip, in the region webtoon readers use — wide
+  // enough to see the art, narrow enough that a page fits the screen top to
+  // bottom instead of needing a scroll of its own.
+  var STRIP_WIDTH = 720;
+
+  // …but never so narrow that a genuinely long webtoon-style strip becomes a
+  // ribbon. Below this the column stops shrinking and you scroll, as intended.
+  var STRIP_MIN = 460;
+
+  // Space to leave either side of the page. On a phone that's nothing — the
+  // arrows ride on the page's own edges. On a wider screen it's the rail the
+  // arrows stand in and the controls live in, which the reader has to be wide
+  // enough to hold beside the page — in the long strip as well, where the
+  // rails stay for the controls even though the arrows are gone. Must match
+  // --ow-rail in the stylesheet.
+  var RAIL = 52;
+
+  function stagePad() {
+    return wideLayout() ? RAIL : 0;
+  }
+
+  // The title and the page are one column. Whatever width the reader settles
+  // on, the title takes the same one, so the line stays centred on the art
+  // and the two sit flush.
+  function setColumnWidth(value) {
+    root.style.maxWidth = value;
+    if (!bar) return;
+    if (value) bar.style.maxWidth = value;
+    else bar.style.maxWidth = root.classList.contains("is-embedded") ? "none" : "";
+  }
+
+  function hugPage() {
+    if (!root) return;
+
+    if (mode !== "page") {
+      // Long strip: a column about as wide as a webtoon's. Filling a 1400px
+      // block means one page is taller than the screen and you scroll up and
+      // down to read a single panel; a narrower column keeps a whole page in
+      // view. Never wider than the page really is, and never wider than the
+      // space available, so a phone still fills its screen. The rails go back
+      // on top of the total — they hold the controls now, strip or not.
+      var available = ((root.parentNode && root.parentNode.clientWidth) || window.innerWidth) - stagePad() * 2;
+      var widest = STRIP_WIDTH;
+
+      var first = view.querySelector("img");
+      if (first && first.naturalWidth && first.naturalHeight) {
+        widest = Math.min(widest, first.naturalWidth);
+
+        // Narrow enough that one page stands in the frame top to bottom. Full
+        // pages are what makes a too-wide column painful: you end up scrolling
+        // up and down inside a single page instead of reading it.
+        var fitsWhole = view.clientHeight * (first.naturalWidth / first.naturalHeight);
+        if (fitsWhole >= STRIP_MIN) widest = Math.min(widest, Math.round(fitsWhole));
+      }
+
+      setColumnWidth(Math.min(widest, available) + stagePad() * 2 + "px");
+      return;
+    }
+
+    if (!pageImg || !pageImg.naturalWidth || !pageImg.naturalHeight) return;
+
+    // Work the width out from the pages' own proportions rather than measuring
+    // what's on screen. Measuring means laying them out wide first and pulling
+    // them in after — which is exactly the flash this avoids. Two pages side by
+    // side take the sum of their widths.
+    var room = view.clientHeight;
+    var available = ((root.parentNode && root.parentNode.clientWidth) || window.innerWidth) - stagePad() * 2;
+
+    var shown = view.querySelectorAll(".ow-page");
+    var widthAtFullHeight = 0;
+    for (var i = 0; i < shown.length; i++) {
+      var im = shown[i];
+      if (!im.naturalWidth || !im.naturalHeight) return;   // wait for the other half
+      widthAtFullHeight += im.naturalWidth * (room / im.naturalHeight);
+    }
+    if (!widthAtFullHeight) return;
+
+    // A cover or a leftover page shows on its own, but the frame shouldn't
+    // shrink around it: that moves the arrows and the tap zones out from under
+    // the cursor, so the next click lands on nothing. Where a chapter puts
+    // pages side by side, the frame keeps that width the whole way through and
+    // a single page sits centred in it.
+    if (canSpread() && chapterPairs()) {
+      widthAtFullHeight = Math.max(widthAtFullHeight, 2 * room * typicalAspect());
+    }
+
+    lastAspect = widthAtFullHeight / room;
+    save();
+
+    if (widthAtFullHeight > available) {
+      setColumnWidth("");     // a page this wide already needs every pixel
+      return;
+    }
+
+    setColumnWidth(Math.ceil(widthAtFullHeight) + stagePad() * 2 + "px");
+  }
+
+  function renderPaged() {
+    var pages = currentPages();
+    view.innerHTML = "";
+
+    var group = groupAt(pages, pageIndex).pages;
+    // pageIndex names the first page of what's on screen, whether that's one
+    // page or two.
+    pageIndex = group[0];
+
+    var wrap = document.createElement("div");
+    wrap.className = "ow-page-wrap" + (group.length > 1 ? " is-spread" : "");
+
+    // Right-to-left reading puts the earlier page on the right.
+    var order = (RIGHT_TO_LEFT && group.length > 1) ? group.slice().reverse() : group;
+    var pending = order.length;
+    spinner.hidden = false;
+
+    order.forEach(function (idx) {
+      var img = document.createElement("img");
+      img.className = "ow-page";
+      img.dataset.index = idx;                 // what the embedder is looking at
+      img.alt = CHAPTERS[chapterIndex].title + " — page " + (idx + 1);
+      img.draggable = false;
+
+      img.onload = function () {
+        if (!view.contains(img)) return;     // an older draw may finish after a new preview
+        // Knowing a page's shape can change what belongs on screen — a page
+        // that turns out to be a double-page spread can't share it. Regroup,
+        // and draw again only if the answer actually differs.
+        notePageShape(pages[idx], img);
+        if (--pending <= 0) spinner.hidden = true;
+        if (groupAt(pages, pageIndex).pages.length !== group.length) { render(); return; }
+        hugPage();
+      };
+
+      img.onerror = function () {
+        if (!view.contains(img)) return;
+        // One quiet retry first — most failures here are a dropped connection,
+        // not a missing page, and the reader shouldn't make that the visitor's
+        // problem on the first stumble.
+        if (!img.__retried) {
+          img.__retried = true;
+          var again = pages[idx];
+          if (!/^(blob:|data:)/i.test(again)) again += (again.indexOf("?") < 0 ? "?" : "&") + "r=" + Date.now();
+          setTimeout(function () { if (view.contains(img)) img.src = again; }, 700);
+          return;
+        }
+
+        spinner.hidden = true;
+        view.innerHTML = '<div class="ow-empty">This page didn\u2019t load.<br>' +
+          '<button class="ow-retry" type="button">Try again</button></div>';
+        var retry = view.querySelector(".ow-retry");
+        if (retry) retry.addEventListener("click", function () { render(); });
+      };
+
+      img.src = pages[idx];
+      wrap.appendChild(img);
+    });
+
+    // The first page on screen is the one the rest of the reader measures.
+    pageImg = wrap.querySelector("img");
+
+    view.appendChild(wrap);
+    view.scrollTop = 0;
+
+    preload(group[group.length - 1] + 1);
+  }
+
+  function renderScroll() {
+    var pages = currentPages();
+    view.innerHTML = "";
+    spinner.hidden = true;
+
+    var strip = document.createElement("div");
+    strip.className = "ow-strip";
+
+    for (var i = 0; i < pages.length; i++) {
+      var img = document.createElement("img");
+      img.src = pages[i];
+      img.alt = CHAPTERS[chapterIndex].title + " — page " + (i + 1);
+      img.loading = i < 2 ? "eager" : "lazy";
+      img.decoding = "async";
+      img.draggable = false;
+      if (i === 0) img.onload = function () { hugPage(); };
+      strip.appendChild(img);
+    }
+
+    view.appendChild(strip);
+    view.scrollTop = 0;
+  }
+
+  function render() {
+    RIGHT_TO_LEFT = false;
+    var pages = currentPages();
+
+    if (!pages.length) {
+      view.innerHTML = '<div class="ow-empty">No pages set for this chapter yet.</div>';
+      countCurEl.textContent = "—";
+      countTotEl.textContent = "—";
+      fill.style.height = "0%";
+      return;
+    }
+
+    lastSpread = canSpread();
+
+    if (mode === "page") renderPaged();
+    else renderScroll();
+
+    syncUI();
+    save();
+    postPosition(false);
+  }
+
+  /* ─────────── ui state ─────────── */
+
+  // Both of these buttons toggle between two states, so each shows the state you
+  // will get by pressing it — the icon is the action, matching the tooltip.
+  var ICONS = {
+    // Corners pushing out: open the manga up into the long-strip view.
+    expand: "M3 3h8v2H5v6H3zm10 0h8v8h-2V5h-6zM3 13h2v6h6v2H3zm16 0h2v8h-8v-2h6z",
+    // Corners pulling in: back to one page at a time.
+    contract: "M5 3h2v4h4v2H5zm12 0h2v6h-6V7h4zM5 15h6v6H9v-4H5zm8 0h6v2h-4v4h-2z",
+  };
+
+  function drawIcon(svg, path) {
+    if (!svg) return;
+    svg.innerHTML = '<path d="' + path + '"/>';
+  }
+
+  function syncUI() {
+    var pages = currentPages();
+    var isPaged = mode === "page";
+
+    view.classList.toggle("ow-fit-height", isPaged && fit === "height");
+    view.classList.toggle("ow-fit-width", !isPaged || fit === "width");
+
+    zones.style.display = isPaged ? "flex" : "none";
+
+    // Nothing to tap in the long strip, so the controls can't be left hidden
+    // in it with no way of asking for them back.
+    if (!isPaged) setBarHidden(false);
+
+    // The long strip has no page arrows — its rails stand empty of them but
+    // keep their width, because the controls live there now.
+    root.classList.toggle("ow-strip-mode", !isPaged);
+
+    // Grey out the side that can't go anywhere — first page of the first
+    // chapter, last page of the last. Right-to-left swaps which side is which.
+    var here = isPaged ? groupAt(pages, pageIndex) : null;
+    var lastShown = here ? here.pages[here.pages.length - 1] : pageIndex;
+    var canBack = pageIndex > 0 || chapterIndex > 0;
+    var canFwd = lastShown < pages.length - 1 || chapterIndex < CHAPTERS.length - 1;
+    var leftDead = !(RIGHT_TO_LEFT ? canFwd : canBack);
+    var rightDead = !(RIGHT_TO_LEFT ? canBack : canFwd);
+    var leftLabel = RIGHT_TO_LEFT ? "Next page" : "Previous page";
+    var rightLabel = RIGHT_TO_LEFT ? "Previous page" : "Next page";
+
+    zoneLeft.classList.toggle("is-off", leftDead);
+    zoneRight.classList.toggle("is-off", rightDead);
+    zoneLeft.setAttribute("aria-label", leftLabel);
+    zoneRight.setAttribute("aria-label", rightLabel);
+
+    // The rails beside the page say the same thing as the zones on it.
+    sideLeft.disabled = leftDead;
+    sideRight.disabled = rightDead;
+    sideLeft.setAttribute("aria-label", leftLabel);
+    sideRight.setAttribute("aria-label", rightLabel);
+    sideLeft.title = leftLabel;
+    sideRight.title = rightLabel;
+
+    modeBtn.title = isPaged ? "Switch to long-strip scrolling" : "Switch to page-by-page";
+    modeBtn.setAttribute("aria-label", modeBtn.title);
+    drawIcon(modeIcon, isPaged ? ICONS.expand : ICONS.contract);
+
+    // The cover mark: lit when the page you're on is marked. It only means
+    // something in the paged view — the long strip never pairs pages — so
+    // there it hides, with the page counter.
+    var markedCover = !!coverMarks[pages[pageIndex]];
+    coverBtn.classList.toggle("is-on", markedCover);
+    coverBtn.setAttribute("aria-pressed", markedCover ? "true" : "false");
+    coverBtn.title = markedCover
+      ? "This page shows on its own — click to unmark it"
+      : "Mark this page as a cover — it shows on its own, not side by side";
+    coverBtn.setAttribute("aria-label", coverBtn.title);
+    coverBtn.style.display = isPaged ? "" : "none";
+
+
+    if (countBox) countBox.style.display = isPaged ? "" : "none";
+    if (!isPaged) closeJump();          // no pages to pick in the long strip
+    if (progressBar) progressBar.style.display = isPaged ? "none" : "";
+    countCurEl.textContent = isPaged
+      ? (here && here.pages.length > 1 ? (pageIndex + 1) + "\u2013" + (lastShown + 1) : (pageIndex + 1))
+      : pages.length;
+    countTotEl.textContent = isPaged ? pages.length : "pg";
+
+    if (isPaged) {
+      fill.style.height = (pages.length ? ((lastShown + 1) / pages.length * 100) : 0) + "%";
+    } else {
+      updateScrollProgress();
+    }
+
+    // What you're reading, in the title line above the reader.
+    var chap = CHAPTERS[chapterIndex] || {};
+    var series = SERIES_TITLE || seriesTitleOf(chap.title);
+    var chapText = chapterLabel(chap.title) || ("CHP " + (chapterIndex + 1));
+    barSeries.textContent = series;
+    barSeries.hidden = !series;
+    barChap.textContent = chapText;
+    barTitle.style.visibility = (series || chapText) ? "" : "hidden";
+
+    // Chapter badge shows the human chapter number (1-based).
+    chapBadge.textContent = (chapterIndex + 1);
+
+    if (jumpPop.classList.contains("is-open")) {
+      if (jumpSeen !== chapterIndex) {
+        jumpSeen = chapterIndex;
+        jumpAt = chapterIndex;
+        buildJump();
+      } else if (jumpAt === chapterIndex) {
+        var shown = groupAt(pages, pageIndex).pages;
+        var pageBtns = jumpPages.children;
+        for (var p = 0; p < pageBtns.length; p++) {
+          pageBtns[p].classList.toggle("is-on", shown.indexOf(p) >= 0);
+        }
+      }
+    } else {
+      jumpSeen = chapterIndex;
+    }
+  }
+
+  function updateScrollProgress() {
+    if (mode !== "scroll") return;
+    var max = view.scrollHeight - view.clientHeight;
+    fill.style.height = (max > 0 ? (view.scrollTop / max * 100) : 0) + "%";
+  }
+
+  /* ─────────── navigation ─────────── */
+
+  function goPage(delta) {
+    if (mode !== "page") return;
+
+    var pages = currentPages();
+    // A turn moves to the next thing shown — which is two pages on at a time
+    // when they're standing side by side.
+    var here = groupAt(pages, pageIndex);
+    var next = here.at + (delta > 0 ? 1 : -1);
+
+    if (next < 0) {
+      if (chapterIndex > 0) goChapter(chapterIndex - 1, "end");
+      return;
+    }
+
+    if (next >= here.all.length) {
+      if (chapterIndex < CHAPTERS.length - 1) goChapter(chapterIndex + 1, 0);
+      return;
+    }
+
+    pageIndex = here.all[next][0];
+    render();
+  }
+
+  function goChapter(index, startAt) {
+    if (!CHAPTERS[index]) return;
+
+    chapterIndex = index;
+    var pages = currentPages();
+    if (startAt === "end") {
+      var groups = groupsOf(pages);
+      var last = groups[groups.length - 1];
+      pageIndex = last ? last[0] : 0;
+    } else if (typeof startAt === "number") {
+      pageIndex = Math.max(0, Math.min(startAt, pages.length - 1));
+    } else {
+      pageIndex = 0;
+    }
+
+    render();
+    view.scrollTop = 0;
+  }
+
+  // In right-to-left mode the right side of the page goes back.
+  function forward() { goPage(1); }
+  function backward() { goPage(-1); }
+
+  /* ─────────── wiring ─────────── */
+
+  // The address of the page this reader is sitting on. Inside an iframe the
+  // reader's own URL is the frame's, not the site's, so fall back to whoever
+  // embedded us — that's the address worth sharing.
+  function pageAddress() {
+    var here = location.href;
+    if (window.parent !== window && /^https?:/i.test(document.referrer || "")) {
+      here = document.referrer;
+    }
+    return here.split("#")[0];
+  }
+
+  function copyChapterLink(index, button) {
+    var link = pageAddress() + "#chapter-" + (index + 1);
+    var done = function () {
+      button.classList.add("is-done");
+      button.title = "Link copied";
+      setTimeout(function () { button.classList.remove("is-done"); button.title = "Copy a link to this chapter"; }, 1400);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, function () { window.prompt("Copy this link:", link); });
+    } else {
+      window.prompt("Copy this link:", link);
+    }
+  }
+
+  // Chapter titles carry the series name ("Example Manga — Chapter 10")
+  // because that's what identifies them everywhere else. In a list where every
+  // row is this series, those words are the same fifty times over, so the menu
+  // drops the series and keeps whatever the chapter is actually called. A title
+  // that leads with "Chapter" is left alone — the text after the dash there is
+  // part of the chapter's own name, not a series in front of it.
+  function shortChapterTitle(t) {
+    var s = String(t || "").trim();
+    var m = /^(.*?)\s+[\u2014\u2013-]\s+(.+)$/.exec(s);
+    if (m && m[2] && !/^chapter\b/i.test(m[1])) return m[2].trim();
+    return s;
+  }
+
+  // The other half of the same split: the series a chapter title leads with.
+  // The menu drops it from every row because it repeats down the whole list;
+  // the top bar says it once instead.
+  function seriesTitleOf(t) {
+    var s = String(t || "").trim();
+    var m = /^(.*?)\s+[\u2014\u2013-]\s+(.+)$/.exec(s);
+    if (m && m[2] && !/^chapter\b/i.test(m[1])) return m[1].trim();
+    return "";
+  }
+
+  // How a chapter is listed in the menu: "CHP 01", numbers padded so the list
+  // reads as a column. A subtitle is kept after it; a chapter with no number in
+  // its title (an art book, extras) keeps the name it was given.
+  function chapterLabel(t) {
+    var s = shortChapterTitle(t);
+    var m = /^chapter\s*0*(\d+)(?:[.\-](\d+))?\s*(?:[:\u2014\u2013-]\s*(.*))?$/i.exec(s);
+    if (!m) return s;
+    var num = m[1].length < 2 ? "0" + m[1] : m[1];
+    if (m[2]) num += "." + m[2];
+    return "CHP " + num + (m[3] ? ": " + m[3].trim() : "");
+  }
+
+  // Chapters down the side, pages of the selected chapter as a number grid.
+  // Picking a chapter shows its pages; picking a number opens that page.
+  function buildJump() {
+    if (!jumpPop) return;
+    jumpChapters.innerHTML = "";
+    jumpPages.innerHTML = "";
+    var at = CHAPTERS[jumpAt] ? jumpAt : 0;
+    jumpAt = at;
+
+    for (var c = 0; c < CHAPTERS.length; c++) {
+      (function (idx) {
+        var label = "Chapter " + (idx + 1);
+        var row = document.createElement("div");
+        row.className = "ow-jump-chap" + (idx === at ? " is-on" : "");
+        row.setAttribute("role", "option");
+
+        var name = document.createElement("button");
+        name.type = "button";
+        name.className = "ow-jump-name";
+        name.textContent = label;
+        row.appendChild(name);
+
+        var link = document.createElement("button");
+        link.type = "button";
+        link.className = "ow-chap-link";
+        link.title = "Copy a link to this chapter";
+        link.setAttribute("aria-label", "Copy a link to " + label);
+        link.innerHTML = '<svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l1.4-1.4a1 1 0 0 1 1.4 1.4l-1.4 1.4a1 1 0 0 1-1.4 0zm-3.3 4.7a4 4 0 0 1 0-5.7l2.1-2.1 1.4 1.4-2.1 2.1a2 2 0 0 0 2.8 2.8l2.1-2.1 1.4 1.4-2.1 2.1a4 4 0 0 1-5.6 0zm4.9-9.8 2.1-2.1a4 4 0 0 1 5.7 5.7l-2.1 2.1-1.4-1.4 2.1-2.1a2 2 0 0 0-2.8-2.8l-2.1 2.1z"/></svg>';
+        row.appendChild(link);
+
+        name.addEventListener("click", function (e) {
+          e.stopPropagation();
+          jumpAt = idx;
+          buildJump();
+          var on = jumpChapters.querySelector(".is-on");
+          if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
+        });
+        link.addEventListener("click", function (e) {
+          e.stopPropagation();
+          copyChapterLink(idx, link);
+        });
+        jumpChapters.appendChild(row);
+      })(c);
+    }
+
+    var pages = pagesOf(CHAPTERS[at]);
+    var here = at === chapterIndex ? groupAt(currentPages(), pageIndex).pages : [];
+    for (var i = 0; i < pages.length; i++) {
+      (function (idx) {
+        var item = document.createElement("button");
+        item.type = "button";
+        item.className = "ow-jump-page" + (here.indexOf(idx) >= 0 ? " is-on" : "");
+        item.textContent = (idx + 1);
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-label", "Page " + (idx + 1));
+        item.addEventListener("click", function (e) {
+          e.stopPropagation();
+          closeJump();
+          goChapter(at, idx);
+        });
+        jumpPages.appendChild(item);
+      })(i);
+    }
+  }
+
+  function openJump() {
+    if (!jumpPop || mode !== "page") return;
+    jumpAt = chapterIndex;
+    buildJump();
+    jumpPop.classList.add("is-open");
+    if (countBtn) countBtn.classList.add("is-on");
+    if (chapToggle) chapToggle.classList.add("is-on");
+    var on = jumpPages.querySelector(".is-on") || jumpChapters.querySelector(".is-on");
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
+  }
+
+  function closeJump() {
+    if (!jumpPop) return;
+    jumpPop.classList.remove("is-open");
+    if (countBtn) countBtn.classList.remove("is-on");
+    if (chapToggle) chapToggle.classList.remove("is-on");
+  }
+
+  function toggleJump(e) {
+    if (e) e.stopPropagation();
+    if (jumpPop.classList.contains("is-open")) closeJump();
+    else openJump();
+  }
+
+  chapToggle.addEventListener("click", toggleJump);
+  if (countBtn) countBtn.addEventListener("click", toggleJump);
+
+  document.addEventListener("click", function (e) {
+    if (!jumpPop.contains(e.target) && e.target !== chapToggle && !chapToggle.contains(e.target) &&
+        !(countBtn && (e.target === countBtn || countBtn.contains(e.target)))) {
+      closeJump();
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeJump();
+  });
+
+  modeBtn.addEventListener("click", function () {
+    mode = mode === "page" ? "scroll" : "page";
+    render();
+  });
+
+  coverBtn.addEventListener("click", function () {
+    var pages = currentPages();
+    var url = pages[pageIndex];
+    if (!url) return;
+    var on = !coverMarks[url];
+    setCoverMark(url, on);
+
+    // Tell an embedding page (the builder's preview) so it can remember the
+    // mark — its blob: pages have no address a reload would recognise.
+    if (EMBEDDED && window.parent && window.parent !== window) {
+      try {
+        window.parent.postMessage({ type: "ow-cover", chapter: chapterIndex, page: pageIndex, url: url, cover: on }, "*");
+      } catch (_) {}
+    }
+
+    // The regrouping is the point: what showed as a pair redraws with the
+    // cover standing alone.
+    render();
+  });
+
+  zoneLeft.addEventListener("click", function () { RIGHT_TO_LEFT ? forward() : backward(); });
+  zoneRight.addEventListener("click", function () { RIGHT_TO_LEFT ? backward() : forward(); });
+
+  sideLeft.addEventListener("click", function () { RIGHT_TO_LEFT ? forward() : backward(); });
+  sideRight.addEventListener("click", function () { RIGHT_TO_LEFT ? backward() : forward(); });
+
+  /* Tapping the middle of the page shows/hides the floating controls. */
+  zoneMid.addEventListener("click", toggleBar);
+
+  /* In scroll mode the tap zones are off, so a tap on the strip toggles
+     the bar instead. (In page mode the zones sit on top and catch clicks.) */
+  view.addEventListener("click", function () {
+    if (mode === "scroll") toggleBar();
+  });
+
+  // Position report for an embedding page: which chapter and page we're on, how
+  // long the chapter is, and whether we're near its end. Only sent when embedded.
+  function postPosition(nearEnd) {
+    if (!EMBEDDED || !window.parent || window.parent === window) return;
+    var pages = currentPages();
+    try {
+      // Which pages are on screen, left to right — one normally, two when they
+      // stand side by side. An embedder shows a name for each.
+      var shown = [];
+      var onScreen = view.querySelectorAll(".ow-page");
+      for (var i = 0; i < onScreen.length; i++) {
+        var at = parseInt(onScreen[i].dataset.index, 10);
+        if (isFinite(at)) shown.push(at);
+      }
+      if (!shown.length) shown = [pageIndex];
+
+      window.parent.postMessage({
+        type: "ow-at",
+        revision: embedRevision,
+        chapter: chapterIndex,
+        page: pageIndex,
+        shown: shown,
+        pages: pages.length,
+        nearEnd: !!nearEnd || (pages.length - (pageIndex + 1) <= NEXT_CHAPTER_LEAD)
+      }, "*");
+    } catch (_) {}
+  }
+
+  // The floating controls — the corner clusters and, on a phone, the arrows
+  // on the page — come and go together when you tap the middle of the page.
+  // The title stays put: it lives in its row above the reader, not on the
+  // artwork, so there's nothing it needs to get out of the way of.
+  function setBarHidden(hidden) {
+    if (hudLeft) hudLeft.classList.toggle("ow-hidden", hidden);
+    if (hudRight) hudRight.classList.toggle("ow-hidden", hidden);
+    zones.classList.toggle("ow-hidden", hidden);
+    // A popover left open would fade out and go on swallowing clicks.
+    if (hidden) closeJump();
+  }
+
+  function toggleBar() {
+    setBarHidden(!zones.classList.contains("ow-hidden"));
+  }
+
+  view.addEventListener("scroll", updateScrollProgress, { passive: true });
+
+  // Resizing can win or lose the room for a second page, so the layout is
+  // rebuilt when that changes and merely re-hugged when it hasn't.
+  var reflowQueued = false;
+  function reflow() {
+    if (reflowQueued) return;
+    // A timer rather than requestAnimationFrame: rAF is paused while the page
+    // is in a hidden tab, and a reader that comes back to a rotated screen
+    // should already be laid out for it.
+    reflowQueued = true;
+    setTimeout(function () {
+      reflowQueued = false;
+      var now = canSpread();
+      if (now !== lastSpread) {
+        lastSpread = now;
+        if (mode === "page") { render(); return; }
+      }
+      hugPage();
+    }, 60);
+  }
+
+  window.addEventListener("resize", reflow);
+  window.addEventListener("orientationchange", reflow);
+
+  // A window resize isn't the only way the reader changes size — an embedding
+  // page can resize the frame around it without one. Watch the container
+  // itself, which (unlike the reader) isn't resized by hugPage.
+  if (window.ResizeObserver && root.parentNode) {
+    try { new ResizeObserver(reflow).observe(root.parentNode); } catch (_) { /* older browser */ }
+  }
+
+  // Crossing the breakpoint moves the arrows in or out of the page, which
+  // changes how much room the page itself has.
+  if (wideQuery) {
+    if (wideQuery.addEventListener) wideQuery.addEventListener("change", function () { hugPage(); });
+    else if (wideQuery.addListener) wideQuery.addListener(function () { hugPage(); });
+  }
+
+  /* keyboard — only while the reader is on screen */
+
+  var inView = false;
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+    }, { threshold: 0.35 }).observe(root);
+  } else {
+    inView = true;
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (!inView || e.metaKey || e.ctrlKey || e.altKey) return;
+
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+    if (e.key === "ArrowLeft")  { RIGHT_TO_LEFT ? forward() : backward(); e.preventDefault(); }
+    if (e.key === "ArrowRight") { RIGHT_TO_LEFT ? backward() : forward(); e.preventDefault(); }
+  });
+
+  /* swipe */
+
+  var touchX = 0, touchY = 0, touching = false;
+
+  stage.addEventListener("touchstart", function (e) {
+    if (mode !== "page" || e.touches.length !== 1) return;
+    touching = true;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+
+  stage.addEventListener("touchend", function (e) {
+    if (!touching) return;
+    touching = false;
+
+    var dx = e.changedTouches[0].clientX - touchX;
+    var dy = e.changedTouches[0].clientY - touchY;
+
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+
+    if (dx < 0) RIGHT_TO_LEFT ? backward() : forward();
+    else RIGHT_TO_LEFT ? forward() : backward();
+  }, { passive: true });
+
+  /* ─────────── embed API — for the uploader preview ─────────── */
+
+  // The chapter popover is rebuilt on demand each time it opens, so there's
+  // nothing to refresh here anymore — kept for compatibility with the embed API.
+  function rebuildChapterSelect() {}
+
+  // Swap in a fresh chapter list (blob URLs from the uploader, and IMAGE_PROXY
+  // set to "" so they're used directly).
+  function loadChapters(newChapters, newProxy, at) {
+    if (Array.isArray(newChapters)) {
+      CHAPTERS = newChapters.map(function (c) {
+        var mapped = { title: c.title || "Untitled", pages: (c.pages || []).slice() };
+        // An embedder can say what each page is called, for when the URLs
+        // themselves don't (the builder hands us blob: URLs).
+        if (Array.isArray(c.names)) mapped.names = c.names.slice();
+        if (Array.isArray(c.layout)) mapped.layout = c.layout.slice();
+        if (c.direction === 'ltr' || c.direction === 'rtl') mapped.direction = c.direction;
+        return mapped;
+      });
+    }
+    if (typeof newProxy === "string") IMAGE_PROXY = newProxy;
+    warmedChapters = {};
+    rebuildChapterSelect();
+
+    // Default to the newest chapter, the way the site opens; an embedder can
+    // name the chapter and page instead, and then nothing else is rendered or
+    // preloaded on the way there.
+    var wanted = at && typeof at.chapter === "number" && CHAPTERS[at.chapter] ? at.chapter : -1;
+    chapterIndex = wanted >= 0 ? wanted : Math.max(0, CHAPTERS.length - 1);
+    pageIndex = 0;
+    if (wanted >= 0 && typeof at.page === "number") {
+      pageIndex = Math.max(0, Math.min(at.page, pagesOf(CHAPTERS[chapterIndex]).length - 1));
+    }
+    render();
+  }
+
+  window.OWReader = {
+    loadChapters: loadChapters,
+    openAt: function (c, p) {
+      if (!CHAPTERS[c]) return;
+      chapterIndex = c;
+      pageIndex = 0;
+      render();
+      if (typeof p === "number") {
+        pageIndex = Math.max(0, Math.min(p, currentPages().length - 1));
+        render();
+      }
+    }
+  };
+
+  window.addEventListener("message", function (ev) {
+    // Only the page that embedded this one can drive it. On a normal website
+    // there is no parent frame, so this listener does nothing at all.
+    if (window.parent === window || ev.source !== window.parent) return;
+
+    var d = ev.data || {};
+    if (d && d.type === "ow-config") {
+      EMBEDDED = true;
+      embedRevision = d.revision;
+      editorSpreadPreview = d.spreadPreview || null;
+      // …and for the whole frame, which is what the builder's preview hands it.
+      if (d.fill) {
+        document.documentElement.classList.add("ow-fill");
+        document.body.classList.add("ow-fill");
+        root.classList.add("is-filled");
+      }
+      // An embedder can ask for a view — the builder's preview wants whole pages.
+      if (d.mode === "page" || d.mode === "scroll") mode = d.mode;
+      if (d.fit === "height" || d.fit === "width") fit = d.fit;
+      loadChapters(d.chapters, d.imageProxy,
+        typeof d.chapter === "number" ? { chapter: d.chapter, page: d.page } : null);
+      try { ev.source && ev.source.postMessage({ type: "ow-ready" }, "*"); } catch (_) {}
+    } else if (d && d.type === "ow-open") {
+      embedRevision = d.revision;
+      window.OWReader.openAt(d.chapter, d.page);
+    }
+  });
+
+  // If we're in an iframe, tell the parent the reader is listening — otherwise
+  // the parent would sit waiting to send its config until it heard from us.
+  if (window.parent && window.parent !== window) {
+    root.classList.add("is-embedded");
+    try { window.parent.postMessage({ type: "ow-ready" }, "*"); } catch (_) {}
+  }
+
+  /* go */
+
+  // Size the stage before the first page is even requested, so nothing starts
+  // full-width and shrinks. A returning reader gets the exact shape they left
+  // on; a first-time one gets a typical portrait page, corrected the moment the
+  // image lands.
+  (function sizeBeforeFirstPaint() {
+    var aspect = 0;
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (saved && saved.aspect > 0.15 && saved.aspect < 6) aspect = saved.aspect;
+    } catch (e) { /* no storage — the default below is fine */ }
+
+    var height = root.clientHeight;
+    if (!height) return;
+
+    // The whole reader is the manga now — the title lives outside it — so the
+    // height is all the page's, and the rails need their width on top of
+    // whatever the page takes.
+    setColumnWidth(Math.round(height * (aspect || 0.7)) + stagePad() * 2 + "px");
+  })();
+
+  restore();
+  render();
+
+})();
+</script>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  END OF MANGA READER                                    -->
+<!-- ═══════════════════════════════════════════════════════ -->

@@ -1,0 +1,11 @@
+{
+  "_type": "manga-chapter-builder-cfg",
+  "_version": 1,
+  "provider": "r2",
+  "account": "",
+  "bucket": "",
+  "keyId": "",
+  "secret": "",
+  "publicUrl": "",
+  "base": "manga/"
+}
